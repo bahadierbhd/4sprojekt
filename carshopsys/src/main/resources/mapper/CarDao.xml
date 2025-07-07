@@ -1,0 +1,91 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gk.carshopsys.dao.CarDao">
+<!--    <select id="findCar" resultType="com.gk.carshopsys.pojo.Car">-->
+<!--        SELECT id,brand,carname,price,color,type,quantity,configuration-->
+<!--        FROM carstock-->
+<!--    </select>-->
+
+
+<!--    查询客户-->
+    <select id="findCar" resultType="com.gk.carshopsys.pojo.Car">
+        SELECT id,brand,carname,price,color,type,quantity,configuration
+        FROM carstock
+        <where>
+            <if test="car.id!=null and car.id!=''">
+                and id=#{car.id}
+            </if>
+            <if test="car.brand!=null and car.brand!=''">
+                and brand like CONCAT('%',#{car.brand},'%')
+            </if>
+            <if test="car.carname!=null and car.carname!=''">
+                and carname like CONCAT('%',#{car.carname},'%')
+            </if>
+            <if test="car.color!=null and car.color!=''">
+                and color like CONCAT('%',#{car.color},'%')
+            </if>
+            <if test="car.type!=null and car.type!=''">
+                and type=#{car.type}
+            </if>
+            <if test="car.configuration!=null and car.configuration!=''">
+                and configuration like CONCAT('%',#{car.configuration},'%')
+            </if>
+            <if test="low_price!=null and low_price!=''">
+                and price &gt;= #{low_price}
+            </if>
+            <if test="hight_price!=null and hight_price!=''">
+                and price &lt;= #{hight_price}
+            </if>
+
+        </where>
+    </select>
+
+<!--    新增型号-->
+    <insert id="addCar" parameterType="com.gk.carshopsys.pojo.Car">
+        INSERT INTO carstock(brand,carname,price,color,type,quantity,configuration)
+        value (#{brand},#{carname},#{price},#{color},#{type},#{quantity},#{configuration})
+    </insert>
+
+    <!--    批量新增型号-->
+    <insert id="addCarByList" parameterType="com.gk.carshopsys.pojo.Car">
+        INSERT INTO carstock(brand,carname,price,color,type,quantity,configuration)
+        VALUES
+        <foreach collection="list" separator="," item="car">
+            (#{car.brand},#{car.carname},#{car.price},#{car.color},#{car.type},#{car.quantity},#{car.configuration})
+        </foreach>
+    </insert>
+
+
+
+<!--    修改型号-->
+    <update id="updateCar" parameterType="com.gk.carshopsys.pojo.Car">
+        UPDATE carstock
+        SET brand=#{brand},carname=#{carname},price=#{price},color=#{color},type=#{type},quantity=#{quantity},configuration=#{configuration}
+        WHERE id=#{id}
+    </update>
+
+<!--    批量删除汽车-->
+    <delete id="delCar" parameterType="List">
+        DELETE FROM carstock
+        WHERE id in
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+    <select id="findCarId" parameterType="Long" resultType="com.gk.carshopsys.pojo.Car">
+        SELECT id FROM carstock
+        WHERE  id=#{id}
+    </select>
+
+    <select id="findQuantityById" parameterType="Long" resultType="Long">
+        SELECT quantity
+        FROM carstock
+        WHERE  id=#{id}
+    </select>
+
+    <update id="updateQuantityById" parameterType="com.gk.carshopsys.pojo.Car">
+        UPDATE carstock
+        SET quantity=#{quantity}
+        WHERE id=#{id}
+    </update>
+</mapper>

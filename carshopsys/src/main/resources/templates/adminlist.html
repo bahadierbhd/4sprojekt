@@ -1,0 +1,383 @@
+<html lang="zh" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <link href="/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/materialdesignicons.min.css" rel="stylesheet">
+    <link href="/css/animate.min.css" rel="stylesheet">
+    <link href="/css/validate.css" rel="stylesheet">
+    <link href="/css/style.min.css" rel="stylesheet">
+
+    <link href="/js/bootstrap-table/bootstrap-table.min.css" rel="stylesheet">
+    <link href="/js/bootstrap-datepicker/bootstrap-datepicker3.min.css" rel="stylesheet">
+    <link href="/js/bootstrap-datetimepicker/bootstrap-datetimepicker.min.css" rel="stylesheet">
+    <link href="/js/bootstrap-clockpicker/bootstrap-clockpicker.min.css" rel="stylesheet">
+    <script>
+        if (document.referrer === ''){
+            location='/adminlist';
+        }
+    </script>
+</head>
+<body>
+
+<div class="container-fluid p-t-10">
+    <div class="row">
+        <div class="col-lg-11">
+            <div class="card">
+                <div class="card-header"><h4>管理员账户管理</h4></div>
+                <div class="card-body">
+                    <form class="form-inline" id="queryform">
+                        <div class="form-group">
+
+                            <label class="sr-only">id</label>
+                            <input id="id" class="form-control" type="text" placeholder="请输入用户id" name="id">
+                        </div>
+                        <div class="form-group">
+                            <label class="sr-only">用户名</label>
+                            <input id="adminname" class="form-control" type="text" placeholder="请输入用户名" name="adminname">
+                        </div>
+
+                        <div class="form-group">
+                            <button class="btn btn-primary" type="button" onclick="query()">
+                                <span class="mdi mdi-magnify" aria-hidden="true"></span>查询
+                            </button>
+                        </div>
+                    </form>
+                    <div id="toolbar" class="toolbar-btn-action">
+                        <button id="btn_add" type="button" class="btn btn-xs btn-primary m-r-5" data-toggle="modal" data-target="#add">
+                            <span class="mdi mdi-plus" aria-hidden="true"></span>添加管理员
+                        </button>
+                        <button id="btn_delete" type="button" class="btn btn-xs btn-danger" onclick="delUsers()">
+                            <span class="mdi mdi-window-close" aria-hidden="true"></span>删除
+                        </button>
+                    </div>
+                    <table id="tb_ad"></table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!--新增模态框-->
+<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form th:action="@{/adminlist/add}" method="post" id="addform">
+            <div class="modal-header">
+                <h4 class="modal-title">新增用户</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+            <div class="card-body">
+            <div class="form-group">
+                <label>用户名</label>
+                <input id="add_adminname" class="form-control" type="text" placeholder="" name="add_adminname" >
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input id="add_password" class="form-control" type="text" placeholder="" name="add_password">
+            </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                <button type="submit" class="btn btn-primary" >添加</button>
+            </div>
+            </form>
+            <!--/*@thymesVar id="addmsg" type="String"*/-->
+            <input type="hidden" id="addmsg" th:value="${addmsg}">
+
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div>
+<!--修改模态框-->
+<div class="modal fade" id="mod" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form th:action="@{/adminlist/upadte}" method="post" id="upadteform" onsubmit="updateadmin">
+            <div class="modal-header">
+                <h4 class="modal-title">修改用户</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+            </div>
+            <div class="card-body">
+                <!--隐藏id域-->
+                <input id="update_id" class="form-control" type="hidden" placeholder="" name="update_id" />
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input id="update_adminname" class="form-control" type="text" placeholder="" name="update_adminname" />
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input id="update_password" class="form-control" type="text" placeholder="" name="update_password"/>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">取消</button>
+                <button id="sub" type="submit" class="btn btn-primary">修改</button>
+            </div>
+
+            </form>
+            <!--/*@thymesVar id="updatemsg" type="String"*/-->
+            <input type="hidden" id="updatemsg" th:value="${updatemsg}" >
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div>
+<script type="text/javascript" src="/js/jquery.min.js"></script>
+<script type="text/javascript" src="/js/popper.min.js"></script>
+<script type="text/javascript" src="/js/bootstrap.min.js"></script>
+
+
+<!--日期选择器-->
+<script type="text/javascript" src="/js/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+<script type="text/javascript" src="/js/bootstrap-datepicker/locales/bootstrap-datepicker.zh-CN.min.js"></script>
+<!--时间日期选择器-->
+<script type="text/javascript" src="/js/moment.js/moment.min.js"></script>
+<script type="text/javascript" src="/js/bootstrap-datetimepicker/bootstrap-datetimepicker.min.js"></script>
+<script type="text/javascript" src="/js/moment.js/locale/zh-cn.min.js"></script>
+<!--时间选择器-->
+<script type="text/javascript" src="/js/bootstrap-clockpicker/bootstrap-clockpicker.min.js"></script>
+<script type="text/javascript" src="/js/main.min.js"></script>
+
+
+<!--fenfefu-->
+
+<!--表格插件-->
+<script type="text/javascript" src="/js/perfect-scrollbar.min.js"></script>
+<script type="text/javascript" src="/js/bootstrap-table/bootstrap-table.min.js"></script>
+<script type="text/javascript" src="/js/bootstrap-table/locale/bootstrap-table-zh-CN.min.js"></script>
+
+<!--行内编辑插件-->
+
+<!--<script type="text/javascript" src="/js/bootstrap-editable.min.js"></script>-->
+<!--<script type="text/javascript" src="/js/bootstrap-table/extensions/editable/bootstrap-table-editable.min.js"></script>-->
+<!--<script type="text/javascript" src="/js/bootstrap-table/extensions/export/bootstrap-table-export.min.js"></script>-->
+<!--<script type="text/javascript" src="/js/main.min.js"></script>-->
+
+
+<!--弹出框插件-->
+<script type="text/javascript" src="/js/bootbox.min.js"></script>
+<script type="text/javascript" src="/js/bootbox.locales.min.js"></script>
+
+<!--表单验证插件-->
+<script type="text/javascript" src="/js/jquery.validate.js" th:src="@{/js/jquery.validate.js}"></script>
+<script type="text/javascript" src="/js/messages_zh.js" th:src="@{/js/messages_zh.js}"></script>
+
+<script type="text/javascript">
+    $('#tb_ad').bootstrapTable({
+        classes: 'table table-bordered table-hover table-striped',
+        url: '/adminlist/query',
+        method: 'post',
+        contentType: "application/json",
+        //contentType : "application/x-www-form-urlencoded",
+        dataType : 'json',        // 因为本示例中是跨域的调用,所以涉及到ajax都采用jsonp,
+        uniqueId: 'id',
+        idField: 'id',             // 每行的唯一标识字段
+        toolbar: '#toolbar',       // 工具按钮容器
+        //clickToSelect: true,     // 是否启用点击选中行
+        showColumns: true,         // 是否显示所有的列
+        showRefresh: true,         // 是否显示刷新按钮
+        //search:true,               //是否显示表格搜索
+        showToggle: true,        // 是否显示详细视图和列表视图的切换按钮(clickToSelect同时设置为true时点击会报错)
+        pagination: true,                    // 是否显示分页
+        sortOrder: "asc",                    // 排序方式
+            queryParams: function(params) {
+            //传递到后端为json格式,用map接收，使用@Requestbody注解
+            var temp = {
+                //limit: params.limit,         // 每页数据量
+                //offset: params.offset,       // sql语句起始索引
+                //page: (params.offset / params.limit) + 1,
+                //sort: params.sort,           // 排序的列名
+                //sortOrder: params.order,     // 排序方式'asc' 'desc'
+                username: $("#adminname").val(),//用户名
+                id: parseInt($("#id").val()),//用户id
+
+            };
+            return temp;
+        },                                   // 传递参数
+        sidePagination: "client",            // 分页方式：client客户端分页，server服务端分页
+        pageNumber: 1,                       // 初始化加载第一页，默认第一页
+        pageSize: 5,                        // 每页的记录行数
+        pageList: [5,10, 25, 50, 100],         // 可供选择的每页的行数
+        //search: true,                      // 是否显示表格搜索，此搜索是客户端搜索
+
+        //showExport: true,        // 是否显示导出按钮, 导出功能需要导出插件支持(tableexport.min.js)
+        //exportDataType: "basic", // 导出数据类型, 'basic':当前页, 'all':所有数据, 'selected':选中的数据
+
+        columns: [{
+            checkbox: true    // 是否显示复选框
+        }, {
+            field: 'id',
+            title: 'ID',
+            sortable: true    // 是否排序
+        }, {
+            field: 'username',
+            title: '用户名',
+            sortable: true
+        }, {
+            field: 'password',
+            title: '密码',
+            sortable:true
+        }, {
+            field: 'create_time',
+            title: '创建时间',
+            sortable: true
+        },{
+                field: 'operate',
+                title: '操作',
+                formatter: btnGroup,  // 自定义方法
+                events: {
+                    'click .edit-btn': function (event, value, row, index) {
+                        $("#update_id").val(row.id);
+                        $("#update_adminname").val(row.username);
+                        $("#update_password").val(row.password);
+                        $("#mod").modal('show');
+
+                }
+            }
+        }],
+        onLoadSuccess: function(data){
+            $("[data-toggle='tooltip']").tooltip();
+        }
+    });
+    // 操作按钮
+    function btnGroup ()
+    {
+        var html =
+            '<a href="#!" class="btn btn-xs btn-default m-r-5 edit-btn" title="编辑" data-toggle="tooltip"><i class="mdi mdi-pencil"></i></a>';
+        return html;
+    }
+
+    //批量删除
+    function delUsers() {
+        var rows = $("#tb_ad").bootstrapTable('getSelections');
+        if (rows.length===0){
+            bootbox.alert({message:"请选择要删除的行",size:'small'})
+        }else{
+            var ids = [];
+            for (var i=0;i<rows.length;++i){
+                ids.push(rows[i].id);
+            }
+            bootbox.confirm({
+                message: "是否确认删除",
+                size: 'small',
+                buttons: {
+                    confirm: {
+                        label: '确认',
+                        className: 'btn-success'
+                    },
+                    cancel: {
+                        label: '取消',
+                        className: 'btn-danger'
+                    }
+                },
+                callback: function (result) {
+                    if (result){
+                        $.ajax({
+                            url: 'adminlist/del',
+                            type: 'POST',
+                            contentType: "application/json",
+                            dataType: "json",
+                            data: JSON.stringify(ids),
+                            success: function (result) {
+                                console.log(result);
+                                if (result.code === 0) {
+
+                                    bootbox.alert({message: "操作失败",size:'small'});
+
+                                } else {
+                                    bootbox.alert({message: "信息删除成功",size:'small'});
+                                    $('#tb_ad').bootstrapTable('refresh', {pageNumber: 1,pageSize: 5});
+                                }
+                            }
+                        });
+                    }
+
+                }
+            });
+        }
+
+    }
+
+    //筛选查询
+    function query() {
+
+            $('#tb_ad').bootstrapTable('refresh');
+
+
+    }
+</script>
+
+<script>
+    //表单验证
+    $().ready(function() {
+        $("#addform").validate(
+            {
+                rules: {
+                    add_adminname: "required",
+                    add_password: {
+                        required:true,
+                        minlength:6,
+                        maxlength:16
+                    }
+
+                },
+                messages:{
+                    add_adminname:"账户名不能为空",
+                    add_password: {
+                        required:"密码不能为空",
+                        minlength:"密码不能小于6个字符",
+                        maxlength:"密码不能大于14个字符"
+                    }
+
+                },
+
+                errorElement: "em"
+
+            }
+        );
+        $("#upadteform").validate(
+            {
+                rules: {
+                    update_adminname: "required",
+                    update_password: {
+                        required:true,
+                        minlength:6,
+                        maxlength:16
+                    }
+
+                },
+                messages:{
+                    update_adminname:"账户名不能为空",
+                    update_password: {
+                        required:"密码不能为空",
+                        minlength:"密码不能小于6个字符",
+                        maxlength:"密码不能大于14个字符"
+                    }
+
+                },
+
+                errorElement: "em"
+
+            }
+        );
+
+
+
+    });
+</script>
+<script type="text/javascript">
+    onload=function(){
+        var addmsg =  $("#addmsg").val();
+        if(addmsg){
+            bootbox.alert({message: addmsg,size:'small'});
+        }
+        var updatemsg =  $("#updatemsg").val();
+        if(updatemsg){
+            bootbox.alert({message: updatemsg,size:'small'});
+        }
+    };
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gk.carshopsys.dao.PartDao">
+<!--    <select id="findPart" resultType="com.gk.carshopsys.pojo.Part">-->
+<!--        SELECT id,pname,quantity,unit,price,factory,source-->
+<!--        FROM partstock-->
+<!--    </select>-->
+
+
+<!--    查询客户-->
+    <select id="findPart" resultType="com.gk.carshopsys.pojo.Part">
+        SELECT id,pname,quantity,unit,price,factory,source
+        FROM partstock
+        <where>
+            <if test="part.id!=null and part.id!=''">
+                and id=#{part.id}
+            </if>
+            <if test="part.pname!=null and part.pname!=''">
+                and pname like CONCAT('%',#{part.pname},'%')
+            </if>
+            <if test="part.factory!=null and part.factory!=''">
+                and factory like CONCAT('%',#{part.factory},'%')
+            </if>
+
+            <if test="part.source!=null and part.source!=''">
+                and source=#{part.source}
+            </if>
+
+            <if test="low_price!=null and low_price!=''">
+                and price &gt;= #{low_price}
+            </if>
+            <if test="hight_price!=null and hight_price!=''">
+                and price &lt;= #{hight_price}
+            </if>
+
+        </where>
+    </select>
+
+<!--    新增配件-->
+    <insert id="addPart" parameterType="com.gk.carshopsys.pojo.Part">
+        INSERT INTO partstock(pname,quantity,unit,price,factory,source)
+        value (#{pname},#{quantity},#{unit},#{price},#{factory},#{source})
+    </insert>
+
+    <!--    批量新增型号-->
+    <insert id="addPartByList" parameterType="com.gk.carshopsys.pojo.Part">
+        INSERT INTO partstock(pname,quantity,unit,price,factory,source)
+        VALUES
+        <foreach collection="list" separator="," item="part">
+            (#{part.pname},#{part.quantity},#{part.unit},#{part.price},#{part.factory},#{part.source})
+        </foreach>
+    </insert>
+
+
+
+
+    <!--    修改配件-->
+    <update id="updatePart" parameterType="com.gk.carshopsys.pojo.Part">
+        UPDATE partstock
+        SET pname=#{pname},quantity=#{quantity},unit=#{unit},price=#{price},factory=#{factory},source=#{source}
+        WHERE id=#{id}
+    </update>
+
+<!--    批量删除客户-->
+    <delete id="delPart" parameterType="List">
+        DELETE FROM partstock
+        WHERE id in
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+    <select id="findPartId" parameterType="Long" resultType="com.gk.carshopsys.pojo.Part">
+        SELECT id FROM partstock
+        WHERE  id=#{id}
+    </select>
+
+    <select id="findQuantityById" parameterType="Long" resultType="Long">
+        SELECT quantity
+        FROM partstock
+        WHERE  id=#{id}
+    </select>
+
+    <update id="updateQuantityById" parameterType="com.gk.carshopsys.pojo.Part">
+        UPDATE partstock
+        SET quantity=#{quantity}
+        WHERE id=#{id}
+    </update>
+</mapper>

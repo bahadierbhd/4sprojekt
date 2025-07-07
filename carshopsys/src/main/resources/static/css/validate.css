@@ -1,0 +1,7 @@
+em.error {
+    font-size: 13px;
+    color: red;
+}
+em.success {
+    border: 2px dashed lightskyblue;
+}
