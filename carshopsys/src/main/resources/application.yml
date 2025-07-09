@@ -7,7 +7,7 @@ spring:
     url: jdbc:mysql://localhost:3306/carshopsys?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
     driver-class-name: com.mysql.cj.jdbc.Driver
     username: root
-    password: Hkd0228.
+    password: 12345678
     type: com.alibaba.druid.pool.DruidDataSource
     #初始化大小,最小,最大
     initialSize: 5
