@@ -1,133 +1,133 @@
-<!DOCTYPE html>
-<html lang="zh" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
-  <meta name="author" content="yinq">
-  <title>汽车4S店管理系统</title>
-  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-touch-fullscreen" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" type="text/css" href="css/materialdesignicons.min.css">
-  <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css">
-  <link rel="stylesheet" type="text/css" href="/js/bootstrap-multitabs/multitabs.min.css">
+  <!DOCTYPE html>
+  <html lang="zh" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+    <meta name="author" content="yinq">
+    <title>汽车4S店管理系统</title>
+    <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-touch-fullscreen" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="stylesheet" type="text/css" href="css/materialdesignicons.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="/js/bootstrap-multitabs/multitabs.min.css">
 
-  <link rel="stylesheet" type="text/css" href="/css/style.min.css">
-</head>
+    <link rel="stylesheet" type="text/css" href="/css/style.min.css">
+  </head>
 
-<body>
-<div class="lyear-layout-web">
-  <div class="lyear-layout-container">
-    <!--左侧导航-->
-    <aside class="lyear-layout-sidebar">
+  <body>
+  <div class="lyear-layout-web">
+    <div class="lyear-layout-container">
+      <!--左侧导航-->
+      <aside class="lyear-layout-sidebar">
 
-      <!-- logo -->
-      <div id="logo" class="sidebar-header">
-        <a href="index"><img src="/images/logo.png" title="LightYear" alt="LightYear" /></a>
-      </div>
-      <div class="lyear-layout-sidebar-info lyear-scroll">
-
-        <nav class="sidebar-main">
-          <ul class="nav-drawer">
-            <li class="nav-item active"> <a class="multitabs" href="/main"><i class="mdi mdi-home"></i> <span>后台首页</span></a> </li>
-            <li class="nav-item nav-item-has-subnav">
-              <a href="javascript:void(0)"><i class="mdi mdi-content-paste"></i> <span>订单管理</span></a>
-              <ul class="nav nav-subnav">
-                <li> <a class="multitabs" href="/carorderlist">汽车订单管理</a> </li>
-                <li> <a class="multitabs" href="/partorderlist">配件订单管理</a> </li>
-                <li> <a class="multitabs" href="/afterorderlist">售后订单管理</a> </li>
-
-              </ul>
-            </li>
-            <li class="nav-item nav-item-has-subnav">
-              <a href="javascript:void(0)"><i class="mdi mdi-cube"></i> <span>库存管理</span></a>
-              <ul class="nav nav-subnav">
-                <li> <a class="multitabs" href="/carlist">汽车库存管理</a> </li>
-                <li> <a class="multitabs" href="/partlist">配件库存管理</a> </li>
-
-              </ul>
-            </li>
-            <li class="nav-item active">
-              <a class="multitabs" href="/custlist"><i class="mdi mdi-account-group"></i> <span>客户管理</span></a>
-            </li>
-            <li class="nav-item active">
-              <a class="multitabs" href="/emplist"><i class="mdi mdi-account"></i> <span>员工管理</span></a>
-            </li>
-            <li class="nav-item nav-item-has-subnav">
-              <a href="javascript:void(0)"><i class="mdi mdi-settings-outline"></i> <span>系统管理</span></a>
-              <ul class="nav nav-subnav">
-                <li> <a class="multitabs" href="/adminlist">用户管理</a> </li>
-                <li> <a class="multitabs" href="/loglist">日志管理</a> </li>
-                <li> <a class="multitabs" href="/sysintroduction">系统介绍</a> </li>
-              </ul>
-            </li>
-          </ul>
-        </nav>
-
-        <div class="sidebar-footer">
-          <p class="copyright">@AUTHOR BY xiaoxihao</p>
+        <!-- logo -->
+        <div id="logo" class="sidebar-header">
+          <a href="index"><img src="/images/logo.png" title="LightYear" alt="LightYear" /></a>
         </div>
-      </div>
+        <div class="lyear-layout-sidebar-info lyear-scroll">
 
-    </aside>
-    <!--End 左侧导航-->
+          <nav class="sidebar-main">
+            <ul class="nav-drawer">
+              <li class="nav-item active"> <a class="multitabs" href="/main"><i class="mdi mdi-home"></i> <span>后台首页</span></a> </li>
+              <li class="nav-item nav-item-has-subnav">
+                <a href="javascript:void(0)"><i class="mdi mdi-content-paste"></i> <span>订单管理</span></a>
+                <ul class="nav nav-subnav">
+                  <li> <a class="multitabs" href="/carorderlist">汽车订单管理</a> </li>
+                  <li> <a class="multitabs" href="/partorderlist">配件订单管理</a> </li>
+                  <li> <a class="multitabs" href="/afterorderlist">售后订单管理</a> </li>
 
-    <!--头部信息-->
-    <header class="lyear-layout-header">
+                </ul>
+              </li>
+              <li class="nav-item nav-item-has-subnav">
+                <a href="javascript:void(0)"><i class="mdi mdi-cube"></i> <span>库存管理</span></a>
+                <ul class="nav nav-subnav">
+                  <li> <a class="multitabs" href="/carlist">汽车库存管理</a> </li>
+                  <li> <a class="multitabs" href="/partlist">配件库存管理</a> </li>
 
-      <nav class="navbar">
+                </ul>
+              </li>
+              <li class="nav-item active">
+                <a class="multitabs" href="/custlist"><i class="mdi mdi-account-group"></i> <span>客户管理</span></a>
+              </li>
+              <li class="nav-item active">
+                <a class="multitabs" href="/emplist"><i class="mdi mdi-account"></i> <span>员工管理</span></a>
+              </li>
+              <li class="nav-item nav-item-has-subnav">
+                <a href="javascript:void(0)"><i class="mdi mdi-settings-outline"></i> <span>系统管理</span></a>
+                <ul class="nav nav-subnav">
+                  <li> <a class="multitabs" href="/adminlist">用户管理</a> </li>
+                  <li> <a class="multitabs" href="/loglist">日志管理</a> </li>
+                  <li> <a class="multitabs" href="/sysintroduction">系统介绍</a> </li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
 
-        <div class="navbar-left">
-          <div class="lyear-aside-toggler">
-            <span class="lyear-toggler-bar"></span>
-            <span class="lyear-toggler-bar"></span>
-            <span class="lyear-toggler-bar"></span>
+          <div class="sidebar-footer">
+            <p class="copyright">@AUTHOR BY xut</p>
           </div>
         </div>
 
-        <ul class="navbar-right d-flex align-items-center">
+      </aside>
+      <!--End 左侧导航-->
+
+      <!--头部信息-->
+      <header class="lyear-layout-header">
+
+        <nav class="navbar">
+
+          <div class="navbar-left">
+            <div class="lyear-aside-toggler">
+              <span class="lyear-toggler-bar"></span>
+              <span class="lyear-toggler-bar"></span>
+              <span class="lyear-toggler-bar"></span>
+            </div>
+          </div>
+
+          <ul class="navbar-right d-flex align-items-center">
 
 
 
-          <li class="dropdown dropdown-profile">
-            <a href="javascript:void(0)" data-toggle="dropdown" class="dropdown-toggle">
-              <span th:text="${session.loginUser}"><span class="caret"></span></span>
-            </a>
-            <ul class="dropdown-menu dropdown-menu-right">
-              <li>
-                <a class="dropdown-item" href="javascript:void(0)"><i class="mdi mdi-delete"></i> 清空缓存</a>
-              </li>
-              <li class="dropdown-divider"></li>
-              <li>
-                <a class="dropdown-item" href="/logout"><i class="mdi mdi-logout-variant"></i> 退出登录</a>
-              </li>
-            </ul>
-          </li>
-        </ul>
+            <li class="dropdown dropdown-profile">
+              <a href="javascript:void(0)" data-toggle="dropdown" class="dropdown-toggle">
+                <span th:text="${session.loginUser}"><span class="caret"></span></span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-right">
+                <li>
+                  <a class="dropdown-item" href="javascript:void(0)"><i class="mdi mdi-delete"></i> 清空缓存</a>
+                </li>
+                <li class="dropdown-divider"></li>
+                <li>
+                  <a class="dropdown-item" href="/logout"><i class="mdi mdi-logout-variant"></i> 退出登录</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
 
-      </nav>
+        </nav>
 
-    </header>
-    <!--End 头部信息-->
+      </header>
+      <!--End 头部信息-->
 
-    <!--页面主要内容-->
-    <main class="lyear-layout-content">
+      <!--页面主要内容-->
+      <main class="lyear-layout-content">
 
-      <div id="iframe-content"></div>
+        <div id="iframe-content"></div>
 
-    </main>
-    <!--End 页面主要内容-->
+      </main>
+      <!--End 页面主要内容-->
+    </div>
   </div>
-</div>
 
-<script type="text/javascript" src="js/jquery.min.js"></script>
-<script type="text/javascript" src="js/popper.min.js"></script>
-<script type="text/javascript" src="js/bootstrap.min.js"></script>
-<script type="text/javascript" src="js/perfect-scrollbar.min.js"></script>
-<script type="text/javascript" src="js/bootstrap-multitabs/multitabs.min.js"></script>
-<script type="text/javascript" src="js/jquery.cookie.min.js"></script>
-<script type="text/javascript" src="js/index.min.js"></script>
-</body>
-</html>
+  <script type="text/javascript" src="js/jquery.min.js"></script>
+  <script type="text/javascript" src="js/popper.min.js"></script>
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="js/perfect-scrollbar.min.js"></script>
+  <script type="text/javascript" src="js/bootstrap-multitabs/multitabs.min.js"></script>
+  <script type="text/javascript" src="js/jquery.cookie.min.js"></script>
+  <script type="text/javascript" src="js/index.min.js"></script>
+  </body>
+  </html>
