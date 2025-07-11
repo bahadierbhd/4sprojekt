@@ -1,5 +1,9 @@
 .sat-radius{
     border-radius: 6px;
+
+}
+
+.sat-control-wh{
     min-width: 300px;
     min-height:400px;
 }
