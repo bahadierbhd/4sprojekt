@@ -27,7 +27,7 @@ CREATE TABLE `admin`  (
                           `password` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '管理员密码',
                           `create_time` datetime NOT NULL COMMENT '创建时间',
                           PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 15 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
 
 -- ----------------------------
 -- Records of admin
@@ -38,6 +38,14 @@ INSERT INTO `admin` VALUES (3, 'wang', '123456', '2025-03-14 20:06:29');
 INSERT INTO `admin` VALUES (4, 'admin', 'admin', '2025-04-22 20:08:46');
 INSERT INTO `admin` VALUES (5, 'dba', 'dbpassword', '2025-05-29 20:10:10');
 INSERT INTO `admin` VALUES (6, 'salesadmin', 'sales1234', '2025-06-01 20:11:03');
+INSERT INTO `admin` VALUES (7, 'techadmin', 'tech12345', '2025-07-05 09:15:22');
+INSERT INTO `admin` VALUES (8, 'financemgr', 'fin2025', '2025-08-12 14:30:45');
+INSERT INTO `admin` VALUES (9, 'hradmin', 'hr2025', '2025-09-18 10:25:33');
+INSERT INTO `admin` VALUES (10, 'inventory', 'inv2025', '2025-10-24 16:40:18');
+INSERT INTO `admin` VALUES (11, 'serviceadmin', 'svc2025', '2025-11-30 08:55:07');
+INSERT INTO `admin` VALUES (12, 'customersvc', 'csvc2025', '2025-12-06 12:10:29');
+INSERT INTO `admin` VALUES (13, 'marketing', 'mkt2025', '2026-01-11 18:20:41');
+INSERT INTO `admin` VALUES (14, 'sysmonitor', 'mon2025', '2026-02-17 22:35:53');
 
 -- ----------------------------
 -- Table structure for afterorder
@@ -56,7 +64,7 @@ CREATE TABLE `afterorder`  (
                                `update_time` date NOT NULL COMMENT '更新时间',
                                `afterremarks` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
                                PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 16 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
 
 -- ----------------------------
 -- Records of afterorder
@@ -66,6 +74,14 @@ INSERT INTO `afterorder` VALUES (3, 20251210410123, '沪B22Q15', 4, '漆面修�
 INSERT INTO `afterorder` VALUES (5, 202512101810123, '粤C12R56', 18, '玻璃更换', '899', 10, '已完成', '2025-03-10', '2025-03-10', '前挡风玻璃');
 INSERT INTO `afterorder` VALUES (6, 20251226264114, '浙B2T20Y', 26, '玻璃更换', '18000', 4, '已完成', '2025-06-26', '2025-06-26', '防爆玻璃');
 INSERT INTO `afterorder` VALUES (7, 20251226334147, '苏A25V1E', 33, '轮胎更换', '14500', 4, '已完成', '2025-07-05', '2025-07-05', '四季胎');
+INSERT INTO `afterorder` VALUES (8, 20251226334148, '粤B3W45X', 12, '发动机保养', '1200', 13, '进行中', '2025-07-12', '2025-07-12', '全合成机油');
+INSERT INTO `afterorder` VALUES (9, 20251226334149, '京C4E67Z', 8, '刹车系统检查', '650', 16, '待处理', '2025-07-19', '2025-07-19', '检查刹车片');
+INSERT INTO `afterorder` VALUES (10, 20251226334150, '沪D5R89V', 14, '空调清洗', '350', 13, '已完成', '2025-07-26', '2025-07-26', '深度清洗');
+INSERT INTO `afterorder` VALUES (11, 20251226334151, '浙F6T12Y', 7, '全车检测', '500', 6, '进行中', '2025-08-02', '2025-08-02', '全面检测');
+INSERT INTO `afterorder` VALUES (12, 20251226334152, '苏G7U34I', 9, '电瓶更换', '800', 16, '待处理', '2025-08-09', '2025-08-09', '免维护电瓶');
+INSERT INTO `afterorder` VALUES (13, 20251226334153, '粤H8O56P', 11, '变速箱油更换', '1500', 4, '已完成', '2025-08-16', '2025-08-16', '全合成油');
+INSERT INTO `afterorder` VALUES (14, 20251226334154, '京J9P78K', 5, '四轮定位', '300', 13, '进行中', '2025-08-23', '2025-08-23', '精准定位');
+INSERT INTO `afterorder` VALUES (15, 20251226334155, '沪K0Q91L', 10, '内饰清洁', '450', 6, '已完成', '2025-08-30', '2025-08-30', '真皮座椅清洁');
 
 -- ----------------------------
 -- Table structure for carorder
@@ -83,7 +99,7 @@ CREATE TABLE `carorder`  (
                              `state` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '支付情况',
                              `remarks` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
                              PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 34 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 42 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
 
 -- ----------------------------
 -- Records of carorder
@@ -108,6 +124,14 @@ INSERT INTO `carorder` VALUES (30, 2025121681216815, 8, 12, 16, 1, '2025-03-16',
 INSERT INTO `carorder` VALUES (31, 202512165414336, 5, 4, 14, 1, '2025-02-16', '2025-02-16', '已支付', '无');
 INSERT INTO `carorder` VALUES (32, 20251216121210636, 12, 12, 10, 3, '2025-01-16', '2025-01-16', '已支付', '无');
 INSERT INTO `carorder` VALUES (33, 2025122621114140, 2, 11, 14, 1, '2025-07-26', '2025-07-26', '待支付', '无');
+INSERT INTO `carorder` VALUES (34, 2025122621114141, 4, 1, 17, 1, '2025-08-02', '2025-08-02', '已支付', '无');
+INSERT INTO `carorder` VALUES (35, 2025122621114142, 7, 3, 18, 1, '2025-08-09', '2025-08-09', '已支付', '无');
+INSERT INTO `carorder` VALUES (36, 2025122621114143, 11, 10, 19, 1, '2025-08-16', '2025-08-16', '已支付', '无');
+INSERT INTO `carorder` VALUES (37, 2025122621114144, 14, 12, 20, 1, '2025-08-23', '2025-08-23', '待支付', '无');
+INSERT INTO `carorder` VALUES (38, 2025122621114145, 8, 11, 21, 1, '2025-08-30', '2025-08-30', '已支付', '无');
+INSERT INTO `carorder` VALUES (39, 2025122621114146, 9, 12, 22, 1, '2025-09-06', '2025-09-06', '已支付', '无');
+INSERT INTO `carorder` VALUES (40, 2025122621114147, 10, 3, 23, 1, '2025-09-13', '2025-09-13', '已支付', '无');
+INSERT INTO `carorder` VALUES (41, 2025122621114148, 12, 1, 24, 1, '2025-09-20', '2025-09-20', '已支付', '无');
 
 -- ----------------------------
 -- Table structure for carstock
@@ -123,7 +147,7 @@ CREATE TABLE `carstock`  (
                              `quantity` bigint(255) NOT NULL COMMENT '数量',
                              `configuration` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '配置',
                              PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 15 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 23 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
 
 -- ----------------------------
 -- Records of carstock
@@ -141,6 +165,14 @@ INSERT INTO `carstock` VALUES (10, '华晨宝马', '宝马5系', 450000, '白色
 INSERT INTO `carstock` VALUES (11, '广汽本田', '缤智', 95300, '橙色', '手动挡', 16, '2025款 1.5L CVT先锋版');
 INSERT INTO `carstock` VALUES (12, '上汽大众', '帕萨特', 15500, '黑色', '自动挡', 23, '2025款 330TSI 精英版');
 INSERT INTO `carstock` VALUES (14, '一汽奥迪', 'A4L', 250000, '灰色', '自动挡', 24, '2025款 40 TFSI 豪华动感型');
+INSERT INTO `carstock` VALUES (15, '奔驰', 'C级', 320000, '白色', '自动挡', 18, '2025款 C200L 运动版');
+INSERT INTO `carstock` VALUES (16, '沃尔沃', 'XC60', 360000, '蓝色', '自动挡', 12, '2025款 T5 四驱智逸版');
+INSERT INTO `carstock` VALUES (17, '雷克萨斯', 'ES', 350000, '银色', '自动挡', 8, '2025款 200 豪华版');
+INSERT INTO `carstock` VALUES (18, '路虎', '揽胜极光', 420000, '黑色', '自动挡', 6, '2025款 2.0T 尊享版');
+INSERT INTO `carstock` VALUES (19, '保时捷', 'Macan', 550000, '红色', '自动挡', 4, '2025款 2.0T 基础版');
+INSERT INTO `carstock` VALUES (20, '玛莎拉蒂', 'Ghibli', 720000, '蓝色', '自动挡', 3, '2025款 3.0T 标准版');
+INSERT INTO `carstock` VALUES (21, '兰博基尼', 'Urus', 2900000, '黄色', '自动挡', 2, '2025款 4.0T V8');
+INSERT INTO `carstock` VALUES (22, '法拉利', 'Roma', 2380000, '红色', '自动挡', 1, '2025款 3.9T V8');
 
 -- ----------------------------
 -- Table structure for custmer
@@ -154,30 +186,76 @@ CREATE TABLE `custmer`  (
                             `telphone` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '电话',
                             `address` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '地址',
                             PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 25 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 33 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
 
 -- ----------------------------
 -- Records of custmer
 -- ----------------------------
-INSERT INTO `custmer` VALUES (1, '张伟', '男', '建筑设计师', '13812345678', '北京朝阳');
-INSERT INTO `custmer` VALUES (2, '李娜', '女', '软件工程师', '13987654321', '上海浦东');
-INSERT INTO `custmer` VALUES (3, '王芳', '女', '教师', '13678901234', '广州天河');
-INSERT INTO `custmer` VALUES (4, '赵强', '男', '医生', '13567890123', '深圳南山');
-INSERT INTO `custmer` VALUES (5, '刘洋', '男', '销售经理', '13456789012', '杭州西湖');
-INSERT INTO `custmer` VALUES (6, '陈晨', '男', '自由职业', '13345678901', '成都武侯');
-INSERT INTO `custmer` VALUES (10, '杨雪', '女', '项目经理', '13234567890', '武汉光谷');
-INSERT INTO `custmer` VALUES (14, '周杰', '男', '会计师', '13123456789', '南京鼓楼');
-INSERT INTO `custmer` VALUES (15, '吴倩', '女', '学生', '13012345678', '西安雁塔');
-INSERT INTO `custmer` VALUES (16, '郑凯', '男', '警察', '12901234567', '重庆渝中');
-INSERT INTO `custmer` VALUES (17, '孙丽', '女', '设计师', '12890123456', '苏州园区');
-INSERT INTO `custmer` VALUES (18, '朱军', '男', '司机', '12789012345', '天津和平');
-INSERT INTO `custmer` VALUES (19, '胡歌', '男', '演员', '12678901234', '长沙芙蓉');
-INSERT INTO `custmer` VALUES (20, '林心如', '女', '制片人', '12567890123', '厦门思明');
-INSERT INTO `custmer` VALUES (21, '郭德纲', '男', '相声演员', '12456789012', '沈阳沈河');
-INSERT INTO `custmer` VALUES (22, '谢娜', '女', '主持人', '12345678901', '青岛市南');
-INSERT INTO `custmer` VALUES (23, '邓超', '男', '导演', '12234567890', '大连中山');
-INSERT INTO `custmer` VALUES (24, '杨幂', '女', '影视明星', '12123456789', '宁波鄞州');
+-- 北京
+INSERT INTO `custmer` VALUES (1, '张伟', '男', '建筑设计师', '13812345678', '北京');
+INSERT INTO `custmer` VALUES (30, '王菲', '女', '歌手', '11567890123', '北京');
+INSERT INTO `custmer` VALUES (31, '那英', '女', '歌手', '11456789012', '北京');
+INSERT INTO `custmer` VALUES (32, '韩红', '女', '歌手', '11345678901', '北京');
+INSERT INTO `custmer` VALUES (35, '李彦宏', '男', '企业家', '11012345678', '北京');
 
+-- 上海
+INSERT INTO `custmer` VALUES (2, '李娜', '女', '软件工程师', '13987654321', '上海');
+
+-- 广东
+INSERT INTO `custmer` VALUES (3, '王芳', '女', '教师', '13678901234', '广东');
+INSERT INTO `custmer` VALUES (4, '赵强', '男', '医生', '13567890123', '广东');
+INSERT INTO `custmer` VALUES (34, '马化腾', '男', '企业家', '11123456789', '广东');
+INSERT INTO `custmer` VALUES (38, '任正非', '男', '企业家', '10789012345', '广东');
+INSERT INTO `custmer` VALUES (40, '许家印', '男', '企业家', '10567890123', '广东');
+
+-- 浙江
+INSERT INTO `custmer` VALUES (5, '刘洋', '男', '销售经理', '13456789012', '浙江');
+INSERT INTO `custmer` VALUES (24, '杨幂', '女', '影视明星', '12123456789', '浙江');
+INSERT INTO `custmer` VALUES (33, '马云', '男', '企业家', '11234567890', '浙江');
+
+-- 四川
+INSERT INTO `custmer` VALUES (6, '陈晨', '男', '自由职业', '13345678901', '四川');
+
+-- 湖北
+INSERT INTO `custmer` VALUES (10, '杨雪', '女', '项目经理', '13234567890', '湖北');
+INSERT INTO `custmer` VALUES (36, '雷军', '男', '企业家', '10901234567', '湖北');
+
+-- 江苏
+INSERT INTO `custmer` VALUES (14, '周杰', '男', '会计师', '13123456789', '江苏');
+INSERT INTO `custmer` VALUES (17, '孙丽', '女', '设计师', '12890123456', '江苏');
+
+-- 陕西
+INSERT INTO `custmer` VALUES (15, '吴倩', '女', '学生', '13012345678', '陕西');
+
+-- 重庆
+INSERT INTO `custmer` VALUES (16, '郑凯', '男', '警察', '12901234567', '重庆');
+
+-- 天津
+INSERT INTO `custmer` VALUES (18, '朱军', '男', '司机', '12789012345', '天津');
+
+-- 湖南
+INSERT INTO `custmer` VALUES (19, '胡歌', '男', '演员', '12678901234', '湖南');
+
+-- 福建
+INSERT INTO `custmer` VALUES (20, '林心如', '女', '制片人', '12567890123', '福建');
+
+-- 辽宁
+INSERT INTO `custmer` VALUES (23, '邓超', '男', '导演', '12234567890', '辽宁');
+INSERT INTO `custmer` VALUES (39, '王健林', '男', '企业家', '10678901234', '辽宁');
+INSERT INTO `custmer` VALUES (21, '郭德纲', '男', '相声演员', '12456789012', '辽宁');
+
+-- 山东
+INSERT INTO `custmer` VALUES (22, '谢娜', '女', '主持人', '12345678901', '山东');
+
+-- 香港
+INSERT INTO `custmer` VALUES (25, '刘德华', '男', '歌手', '12012345678', '香港');
+INSERT INTO `custmer` VALUES (26, '张学友', '男', '歌手', '11901234567', '香港');
+INSERT INTO `custmer` VALUES (27, '周润发', '男', '演员', '11890123456', '香港');
+INSERT INTO `custmer` VALUES (28, '梁朝伟', '男', '演员', '11789012345', '香港');
+INSERT INTO `custmer` VALUES (29, '刘嘉玲', '女', '演员', '11678901234', '香港');
+
+-- 广东
+INSERT INTO `custmer` VALUES (37, '董明珠', '女', '企业家', '10890123456', '广东');
 -- ----------------------------
 -- Table structure for emp
 -- ----------------------------
@@ -195,7 +273,7 @@ CREATE TABLE `emp`  (
                         `state` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '状态',
                         `password` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL DEFAULT '888888' COMMENT '密码',
                         PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 17 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 25 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
 
 -- ----------------------------
 -- Records of emp
@@ -215,6 +293,14 @@ INSERT INTO `emp` VALUES (13, 'WX2025452', '黄逸', '男', '技师', '维修部
 INSERT INTO `emp` VALUES (14, 'CW2025123', '李梅', '女', '出纳', '财务部', '2025-05-24', '13800138013', 3000, '在职', '888888');
 INSERT INTO `emp` VALUES (15, 'XS2025153', '李杰', '男', '销售顾问', '销售部', '2025-06-01', '13800138014', 4000, '请假', 'ljj12345');
 INSERT INTO `emp` VALUES (16, 'WX2025666', '莫凡', '男', '技师', '维修部', '2025-07-05', '13800138015', 4200, '在职', '888888');
+INSERT INTO `emp` VALUES (17, 'XS2025177', '林动', '男', '销售顾问', '销售部', '2025-08-12', '13800138016', 4200, '在职', '888888');
+INSERT INTO `emp` VALUES (18, 'WX2025888', '牧尘', '男', '技师', '维修部', '2025-09-19', '13800138017', 3800, '在职', '888888');
+INSERT INTO `emp` VALUES (19, 'RS2025444', '楚风', '男', '培训专员', '人事部', '2025-10-26', '13800138018', 4500, '在职', '888888');
+INSERT INTO `emp` VALUES (20, 'CW2025333', '叶凡', '男', '成本会计', '财务部', '2025-11-02', '13800138019', 4800, '在职', '888888');
+INSERT INTO `emp` VALUES (21, 'XS2025999', '石昊', '男', '销售顾问', '销售部', '2025-12-09', '13800138020', 4000, '在职', '888888');
+INSERT INTO `emp` VALUES (22, 'WX2025777', '秦羽', '男', '高级技师', '维修部', '2026-01-16', '13800138021', 5500, '在职', '888888');
+INSERT INTO `emp` VALUES (23, 'RS2025555', '方寒', '男', '绩效专员', '人事部', '2026-02-23', '13800138022', 5000, '在职', '888888');
+INSERT INTO `emp` VALUES (24, 'CW2025222', '韩立', '男', '税务会计', '财务部', '2026-03-02', '13800138023', 5200, '在职', '888888');
 
 -- ----------------------------
 -- Table structure for partorder
@@ -232,7 +318,7 @@ CREATE TABLE `partorder`  (
                               `state` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '支付情况',
                               `remarks` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
                               PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 19 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
 
 -- ----------------------------
 -- Records of partorder
@@ -245,6 +331,14 @@ INSERT INTO `partorder` VALUES (7, 202512075103187, 5, 10, 3, 2, '2025-05-07', '
 INSERT INTO `partorder` VALUES (8, 202512079106928, 9, 10, 6, 3, '2025-06-07', '2025-06-07', '待支付', '');
 INSERT INTO `partorder` VALUES (9, 202512265101495, 5, 10, 14, 2, '2025-07-06', '2025-07-06', '已支付', '无');
 INSERT INTO `partorder` VALUES (10, 2025122651014199, 5, 10, 14, 1, '2025-07-16', '2025-07-16', '已支付', '无');
+INSERT INTO `partorder` VALUES (11, 2025122651014200, 8, 4, 15, 4, '2025-08-06', '2025-08-06', '已支付', '无');
+INSERT INTO `partorder` VALUES (12, 2025122651014201, 12, 6, 16, 2, '2025-08-13', '2025-08-13', '已支付', '无');
+INSERT INTO `partorder` VALUES (13, 2025122651014202, 15, 13, 17, 4, '2025-08-20', '2025-08-20', '已支付', '无');
+INSERT INTO `partorder` VALUES (14, 2025122651014203, 3, 16, 18, 1, '2025-08-27', '2025-08-27', '已支付', '无');
+INSERT INTO `partorder` VALUES (15, 2025122651014204, 7, 13, 19, 2, '2025-09-03', '2025-09-03', '已支付', '无');
+INSERT INTO `partorder` VALUES (16, 2025122651014205, 11, 16, 20, 3, '2025-09-10', '2025-09-10', '已支付', '无');
+INSERT INTO `partorder` VALUES (17, 2025122651014206, 17, 4, 21, 1, '2025-09-17', '2025-09-17', '已支付', '无');
+INSERT INTO `partorder` VALUES (18, 2025122651014207, 5, 6, 22, 2, '2025-09-24', '2025-09-24', '已支付', '无');
 
 -- ----------------------------
 -- Table structure for partstock
@@ -259,7 +353,7 @@ CREATE TABLE `partstock`  (
                               `factory` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '生存厂家',
                               `source` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL COMMENT '来源，进口或者国产',
                               PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 18 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 26 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
 
 -- ----------------------------
 -- Records of partstock
@@ -281,6 +375,14 @@ INSERT INTO `partstock` VALUES (14, '前保险杠', 25, '个', 9000.00, '奔驰�
 INSERT INTO `partstock` VALUES (15, '四季轮胎', 70, '条', 2500.00, '固特异', '进口');
 INSERT INTO `partstock` VALUES (16, '补漆笔', 60, '支', 10.22, '车仆', '国产');
 INSERT INTO `partstock` VALUES (17, '车载空调', 65, '台', 5500.00, '电装', '进口');
+INSERT INTO `partstock` VALUES (18, '涡轮增压器', 30, '个', 8500.00, '博格华纳', '进口');
+INSERT INTO `partstock` VALUES (19, '减震器', 45, '个', 1200.00, 'KYB', '进口');
+INSERT INTO `partstock` VALUES (20, '火花塞', 200, '个', 150.00, 'NGK', '进口');
+INSERT INTO `partstock` VALUES (21, '空气滤清器', 180, '个', 80.00, '曼牌', '进口');
+INSERT INTO `partstock` VALUES (22, '燃油泵', 25, '个', 1800.00, '德尔福', '进口');
+INSERT INTO `partstock` VALUES (23, '发电机', 15, '个', 3200.00, '法雷奥', '进口');
+INSERT INTO `partstock` VALUES (24, '启动马达', 20, '个', 2800.00, '电装', '进口');
+INSERT INTO `partstock` VALUES (25, '排气管', 35, '个', 4500.00, '佛吉亚', '进口');
 
 -- ----------------------------
 -- Table structure for sys_log
@@ -296,7 +398,7 @@ CREATE TABLE `sys_log`  (
                             `ip` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'IP地址',
                             `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
                             PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 84 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
+) ENGINE = InnoDB AUTO_INCREMENT = 92 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci ROW_FORMAT = Compact;
 
 -- ----------------------------
 -- Records of sys_log
@@ -358,5 +460,13 @@ INSERT INTO `sys_log` VALUES (80, 'sysadmin', '查询管理员', 25, 'com.gk.car
 INSERT INTO `sys_log` VALUES (81, 'sysadmin', '查询汽车订单', 50, 'com.gk.carshopsys.controller.CarOrderController.quryCarOrderList()', '  params: {start_time=, car=, end_time=, emp=, ordernum=, state=, cust=}', '127.0.0.1', '2025-01-03 20:27:42');
 INSERT INTO `sys_log` VALUES (82, 'sysadmin', '查询员工', 32, 'com.gk.carshopsys.controller.EmpController.findemp()', '  params: {ename=, empno=, dname=, job=, hiredate=}', '127.0.0.1', '2025-01-03 20:27:55');
 INSERT INTO `sys_log` VALUES (83, 'sysadmin', '查询管理员', 17, 'com.gk.carshopsys.controller.AdminController.findAdmin()', '  param: {username=, id=null}', '127.0.0.1', '2025-01-03 20:28:06');
+INSERT INTO `sys_log` VALUES (84, 'XS2025123', '查询汽车库存', 12, 'com.gk.carshopsys.controller.CarController.queryCar()', '  params: {color=, configuration=, hight_price=, carname=, id=, type=, low_price=, brand=}', '127.0.0.1', '2025-01-04 09:15:22');
+INSERT INTO `sys_log` VALUES (85, 'XS2025123', '查询配件库存', 8, 'com.gk.carshopsys.controller.PartController.queryPart()', '  params: {factory=, hight_price=, pname=, id=, source=, low_price=}', '127.0.0.1', '2025-01-04 09:15:23');
+INSERT INTO `sys_log` VALUES (86, 'XS2025123', '查询汽车订单', 22, 'com.gk.carshopsys.controller.CarOrderController.quryCarOrderList()', '  params: {start_time=, car=, end_time=, emp=, ordernum=, state=, cust=}', '127.0.0.1', '2025-01-04 09:15:24');
+INSERT INTO `sys_log` VALUES (87, 'XS2025123', '查询配件订单', 15, 'com.gk.carshopsys.controller.PartOrderController.quryPartOrderList()', '  params: {start_time=, part=, end_time=, emp=, ordernum=, state=, cust=}', '127.0.0.1', '2025-01-04 09:15:25');
+INSERT INTO `sys_log` VALUES (88, 'XS2025123', '查询售后订单', 9, 'com.gk.carshopsys.controller.AfterOrderController.quryCarOrderList()', '  params: {start_time=, carno=, service=, afterordernum=, end_time=, emp=, ordernum=, state=}', '127.0.0.1', '2025-01-04 09:15:26');
+INSERT INTO `sys_log` VALUES (89, 'WX2025666', '查询汽车库存', 11, 'com.gk.carshopsys.controller.CarController.queryCar()', '  params: {color=, configuration=, hight_price=, carname=, id=, type=, low_price=, brand=}', '127.0.0.1', '2025-01-04 10:30:45');
+INSERT INTO `sys_log` VALUES (90, 'WX2025666', '查询配件库存', 7, 'com.gk.carshopsys.controller.PartController.queryPart()', '  params: {factory=, hight_price=, pname=, id=, source=, low_price=}', '127.0.0.1', '2025-01-04 10:30:46');
+INSERT INTO `sys_log` VALUES (91, 'WX2025666', '查询售后订单', 12, 'com.gk.carshopsys.controller.AfterOrderController.quryCarOrderList()', '  params: {start_time=, carno=, service=, afterordernum=, end_time=, emp=, ordernum=, state=}', '127.0.0.1', '2025-01-04 10:30:47');
 
 SET FOREIGN_KEY_CHECKS = 1;
