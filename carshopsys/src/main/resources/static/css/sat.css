@@ -1,3 +1,17 @@
 .sat-radius{
     border-radius: 6px;
+    min-width: 300px;
+    min-height:400px;
+}
+
+.sat-shadow{
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* 平滑过渡效果，包括阴影 */
+    transform-origin: center center; /* 定义变换的基点 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 初始阴影效果 */
+}
+
+.sat-shadow:hover{
+    box-shadow: #777777;
+    transform: scale(1.02); /* 放大到原始大小的105% */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* 悬停时的阴影效果 */
 }
