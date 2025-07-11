@@ -35,7 +35,7 @@ CREATE TABLE `admin`  (
 INSERT INTO `admin` VALUES (1, 'zou', '123456', '2025-01-15 00:00:00');
 INSERT INTO `admin` VALUES (2, 'huang', '123456', '2025-02-18 19:41:14');
 INSERT INTO `admin` VALUES (3, 'wang', '123456', '2025-03-14 20:06:29');
-INSERT INTO `admin` VALUES (4, 'director', 'manager123', '2025-04-22 20:08:46');
+INSERT INTO `admin` VALUES (4, 'admin', 'admin', '2025-04-22 20:08:46');
 INSERT INTO `admin` VALUES (5, 'dba', 'dbpassword', '2025-05-29 20:10:10');
 INSERT INTO `admin` VALUES (6, 'salesadmin', 'sales1234', '2025-06-01 20:11:03');
 
