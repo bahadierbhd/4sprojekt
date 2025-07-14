@@ -13,4 +13,8 @@ public class CarInterior {
     private String interior_name;
     private Integer extra_price;
     private String interior_img;
+
+    public int getExtraPrice() {
+        return extra_price;
+    }
 }

@@ -15,4 +15,7 @@ public class CarModel {
     private String model_img;
 
 
+    public int getBasePrice() {
+        return base_price;
+    }
 }

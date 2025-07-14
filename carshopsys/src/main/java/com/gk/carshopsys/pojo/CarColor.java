@@ -14,4 +14,8 @@ public class CarColor {
     private Integer extra_price;
     private String color_hex;
     private String color_img;
+
+    public int getExtraPrice() {
+        return extra_price;
+    }
 }

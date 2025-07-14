@@ -14,4 +14,8 @@ public class CarOption {
     private Integer extra_price;
     private String description;
     private String option_img;
+
+    public int getExtraPrice() {
+        return extra_price;
+    }
 }
