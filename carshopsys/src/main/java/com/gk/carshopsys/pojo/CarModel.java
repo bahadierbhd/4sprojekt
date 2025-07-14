@@ -1,7 +1,11 @@
 package com.gk.carshopsys.pojo;
 
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
+@Setter
+@Getter
 @Data
 public class CarModel {
     private Integer id;
@@ -9,4 +13,6 @@ public class CarModel {
     private String modelName;
     private Integer basePrice;
     private String modelImg;
+
+
 }

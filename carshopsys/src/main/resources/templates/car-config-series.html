@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>选择车系</title>
+  <link rel="stylesheet" href="/css/style.min.css"/>
+</head>
+<body>
+<h2>请选择车系</h2>
+<div class="series-list">
+  <div th:each="s : ${seriesList}" style="display:inline-block;margin:20px;text-align:center;">
+    <a th:href="@{/car-config/{id}(id=${s.id})}">
+      <img th:src="${s.seriesImg}" width="200" height="120" style="border-radius:8px"/>
+      <p th:text="${s.seriesName}"></p>
+    </a>
+  </div>
+</div>
+</body>
+</html>
