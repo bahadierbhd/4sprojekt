@@ -47,7 +47,12 @@ body {
     flex: 1;
     padding: 30px;
     background: white;
-    position: relative;
+    /*position: relative;*/
+
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
+
 }
 
 .section {
@@ -174,20 +179,46 @@ body {
     transform: scale(1.05);
 }
 
-.summary {
+/* 摘要容器动画 */
+.summary{
     background: #f8f9fa;
     padding: 20px;
     border-radius: 10px;
     margin-top: 20px;
+    overflow: hidden;
 }
 
-.summary-item {
+/* 每条摘要信息淡入 */
+.summary-item{
     display: flex;
     justify-content: space-between;
     margin-bottom: 10px;
     padding: 5px 0;
     border-bottom: 1px solid #e0e0e0;
+
+    /*new*/
+    transition: max-height .45s ease, margin-bottom .45s ease, opacity .45s ease;
+    overflow: hidden;
+    max-height: 40px;          /* 与行高一致即可 */
 }
+.summary-item.removing {
+    max-height: 0;
+    margin-bottom: 0;
+    opacity: 0;
+}
+
+/* 追加到 /css/sat-carconfig.css 末尾 */
+#summaryList {
+    transition: max-height .45s ease, padding .45s ease;
+    overflow: hidden;
+    max-height: 0;
+    padding: 0;
+}
+#summaryList.show {
+    max-height: 600px;   /* 足够大的安全值 */
+    padding: 10px 0;
+}
+
 
 .summary-total {
     font-size: 1.5em;
@@ -197,6 +228,9 @@ body {
     margin-top: 15px;
 }
 
+.add_pdding{
+    padding-top: 5px;
+}
 .btn {
     background: #3498db;
     color: white;

@@ -3,279 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/css/sat-carconfig.css" rel="stylesheet">
     <title>汽车选配系统</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Microsoft YaHei', Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            overflow: hidden;
-        }
-
-        .header {
-            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-
-        .header h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-
-        .main-content {
-            display: flex;
-            min-height: 600px;
-        }
-
-        .config-panel {
-            flex: 1;
-            padding: 30px;
-            background: #f8f9fa;
-        }
-
-        .preview-panel {
-            flex: 1;
-            padding: 30px;
-            background: white;
-            position: relative;
-        }
-
-        .section {
-            margin-bottom: 30px;
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.6s forwards;
-        }
-
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .section-title {
-            font-size: 1.5em;
-            color: #2c3e50;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 5px;
-        }
-
-        .option-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-
-        .option-card {
-            background: white;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            padding: 20px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-
-            /*background-color: rgba(255, 255, 255, 0.25);*/
-            /*backdrop-filter: blur(20.5px);*/
-            /*-webkit-backdrop-filter: blur(20.5px);*/
-            /*border: 0.666667px solid rgba(255, 255, 255, 0.18);*/
-            /*box-shadow: rgba(142, 142, 142, 0.19) 0px 6px 15px 0px;*/
-            /*-webkit-box-shadow: rgba(142, 142, 142, 0.19) 0px 6px 15px 0px;*/
-            /*border-radius: 25px;*/
-            /*-webkit-border-radius: 25px;*/
-            /*color: rgba(255, 255, 255, 0.75)*/
-
-        }
-
-        .option-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        .option-card.selected {
-            border-color: #3498db;
-            background: #f0f8ff;
-        }
-
-        .option-card.selected::after {
-            content: '✓';
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: #3498db;
-            color: white;
-            width: 25px;
-            height: 25px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-        }
-
-        .option-name {
-            font-weight: bold;
-            margin-bottom: 5px;
-            color: #2c3e50;
-        }
-
-        .option-price {
-            color: #e74c3c;
-            font-size: 1.2em;
-            font-weight: bold;
-        }
-
-        .option-description {
-            font-size: 0.9em;
-            color: #7f8c8d;
-            margin-top: 5px;
-        }
-
-        .car-preview {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .car-image {
-            width: 100%;
-            max-width: 400px;
-            height: 250px;
-            background: #f0f0f0;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .car-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .car-image:hover img {
-            transform: scale(1.05);
-        }
-
-        .summary {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 10px;
-            margin-top: 20px;
-        }
-
-        .summary-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            padding: 5px 0;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .summary-total {
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #e74c3c;
-            text-align: right;
-            margin-top: 15px;
-        }
-
-        .btn {
-            background: #3498db;
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-size: 1.1em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin: 10px 5px;
-        }
-
-        .btn:hover {
-            background: #2980b9;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-
-        .btn-primary {
-            background: #27ae60;
-        }
-
-        .btn-primary:hover {
-            background: #229954;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 6px;
-            background: #e0e0e0;
-            border-radius: 3px;
-            margin: 20px 0;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: #3498db;
-            width: 0%;
-            transition: width 0.3s ease;
-        }
-
-        .color-options {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .color-option {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            cursor: pointer;
-            border: 3px solid transparent;
-            transition: all 0.3s ease;
-        }
-
-        .color-option.selected {
-            border-color: #3498db;
-            transform: scale(1.1);
-        }
-
-        .loading {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 2em;
-            color: #3498db;
-        }
-    </style>
 </head>
 <body>
 <div class="container">
@@ -426,12 +155,12 @@
                     <img id="carImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250'%3E%3Crect width='400' height='250' fill='%23f0f0f0'/%3E%3Ctext x='200' y='125' text-anchor='middle' dy='.3em' font-family='Arial' font-size='20' fill='%23999'%3E汽车预览图%3C/text%3E%3C/svg%3E" alt="汽车预览">
                 </div>
                 <h3 id="selectedModel">请选择车型</h3>
-                <p id="selectedColor">颜色：黑色</p>
+                <p id="selectedColor">请选择颜色</p>
             </div>
 
             <div class="summary">
                 <h3>配置摘要</h3>
-                <div id="summaryList">
+                <div id="summaryList" class="add_pdding">
                     <div class="summary-item">
                         <span>基础车型</span>
                         <span>¥0</span>
@@ -454,14 +183,176 @@
 
 <div class="loading" id="loading">处理中...</div>
 
-<script>
+
+<!--<script th:inline="javascript">-->
+<!--    let selectedConfig = {-->
+<!--        model: null,-->
+<!--        color: { name: null, price: 0 },-->
+<!--        interior: null,-->
+<!--        options: []-->
+<!--    };-->
+<!--    window.maxPrice = /*[[${maxPrice}]]*/ 0;-->
+
+<!--    /* =============== 工具函数 =============== */-->
+
+<!--    // ✅ 添加或更新摘要（区分新增 vs 更新）-->
+<!--    function addOrUpdateSummaryItem(name, price) {-->
+<!--        const list = document.getElementById('summaryList');-->
+<!--        const existing = [...list.children].find(el => el.dataset.name === name);-->
+
+<!--        if (existing) {-->
+<!--            // ✅ 已存在 → 仅更新内容，无动画-->
+<!--            existing.innerHTML = `<span>${name}</span><span>¥${price.toLocaleString()}</span>`;-->
+<!--        } else {-->
+<!--            // ✅ 新增 → 带动画插入-->
+<!--            const div = document.createElement('div');-->
+<!--            div.className = 'summary-item';-->
+<!--            div.dataset.name = name;-->
+<!--            div.innerHTML = `<span>${name}</span><span>¥${price.toLocaleString()}</span>`;-->
+<!--            div.style.maxHeight = '0';-->
+<!--            div.style.opacity = '0';-->
+<!--            div.style.marginBottom = '0';-->
+<!--            list.appendChild(div);-->
+
+<!--            // 强制 reflow 后触发动画-->
+<!--            div.offsetHeight;-->
+<!--            div.style.transition = 'max-height 0.45s ease, margin-bottom 0.45s ease, opacity 0.45s ease';-->
+<!--            div.style.maxHeight = '40px';-->
+<!--            div.style.opacity = '1';-->
+<!--            div.style.marginBottom = '10px';-->
+<!--        }-->
+<!--    }-->
+
+<!--    // ✅ 删除摘要（带动画）-->
+<!--    function removeSummaryItem(name) {-->
+<!--        const list = document.getElementById('summaryList');-->
+<!--        const item = [...list.children].find(el => el.dataset.name === name);-->
+<!--        if (item) {-->
+<!--            item.style.transition = 'max-height 0.45s ease, margin-bottom 0.45s ease, opacity 0.45s ease';-->
+<!--            item.style.maxHeight = '0';-->
+<!--            item.style.opacity = '0';-->
+<!--            item.style.marginBottom = '0';-->
+<!--            setTimeout(() => item.remove(), 450);-->
+<!--        }-->
+<!--    }-->
+
+
+
+<!--    function updateSummary() {-->
+<!--        const list = [-->
+<!--            selectedConfig.model ? { name: selectedConfig.model.name, price: selectedConfig.model.price } : null,-->
+<!--            selectedConfig.color.name ? { name: `颜色：${selectedConfig.color.name}`, price: selectedConfig.color.price } : null,-->
+<!--            selectedConfig.interior ? { name: `内饰：${selectedConfig.interior.name}`, price: selectedConfig.interior.price } : null,-->
+<!--            ...selectedConfig.options.map(o => ({ name: o.name, price: o.price }))-->
+<!--        ].filter(Boolean);-->
+
+<!--        const currentNames = list.map(i => i.name);-->
+<!--        const existingNames = [...document.getElementById('summaryList').children].map(el => el.dataset.name);-->
+
+<!--        // ✅ 删除多余的-->
+<!--        existingNames.filter(n => !currentNames.includes(n)).forEach(removeSummaryItem);-->
+
+<!--        // ✅ 添加或更新-->
+<!--        list.forEach(item => addOrUpdateSummaryItem(item.name, item.price));-->
+
+<!--        // ✅ 更新进度和总价-->
+<!--        const total = list.reduce((s, it) => s + it.price, 0);-->
+<!--        const completedSteps = [selectedConfig.model, selectedConfig.color.name, selectedConfig.interior, selectedConfig.options.length > 0]-->
+<!--            .filter(Boolean).length;-->
+<!--        document.getElementById('progressFill').style.width = `${(completedSteps / 4) * 100}%`;-->
+<!--        document.getElementById('totalPrice').textContent = `¥${total.toLocaleString()}`;-->
+<!--    }-->
+
+<!--    // 初始化事件-->
+<!--    document.addEventListener('DOMContentLoaded', function () {-->
+<!--        // 车型-->
+<!--        document.querySelectorAll('[data-type="model"]').forEach(card => {-->
+<!--            card.addEventListener('click', function () {-->
+<!--                document.querySelectorAll('[data-type="model"]').forEach(c => c.classList.remove('selected'));-->
+<!--                this.classList.add('selected');-->
+<!--                selectedConfig.model = { name: this.dataset.name, price: parseInt(this.dataset.price) };-->
+<!--                updateSummary();-->
+<!--            });-->
+<!--        });-->
+
+<!--        // 颜色-->
+<!--        document.querySelectorAll('.color-option').forEach(option => {-->
+<!--            option.addEventListener('click', function () {-->
+<!--                document.querySelectorAll('.color-option').forEach(o => o.classList.remove('selected'));-->
+<!--                this.classList.add('selected');-->
+<!--                selectedConfig.color = { name: this.dataset.color, price: parseInt(this.dataset.price) };-->
+<!--                updateSummary();-->
+<!--            });-->
+<!--        });-->
+
+<!--        // 内饰-->
+<!--        document.querySelectorAll('[data-type="interior"]').forEach(card => {-->
+<!--            card.addEventListener('click', function () {-->
+<!--                document.querySelectorAll('[data-type="interior"]').forEach(c => c.classList.remove('selected'));-->
+<!--                this.classList.add('selected');-->
+<!--                selectedConfig.interior = { name: this.dataset.name, price: parseInt(this.dataset.price) };-->
+<!--                updateSummary();-->
+<!--            });-->
+<!--        });-->
+
+<!--        // 选装配置-->
+<!--        document.querySelectorAll('[data-type="option"]').forEach(card => {-->
+<!--            card.addEventListener('click', function () {-->
+<!--                this.classList.toggle('selected');-->
+<!--                const option = { name: this.dataset.name, price: parseInt(this.dataset.price) };-->
+
+<!--                if (this.classList.contains('selected')) {-->
+<!--                    selectedConfig.options.push(option);-->
+<!--                } else {-->
+<!--                    selectedConfig.options = selectedConfig.options.filter(opt => opt.name !== option.name);-->
+<!--                }-->
+<!--                updateSummary();-->
+<!--            });-->
+<!--        });-->
+
+<!--        updateSummary(); // 初次渲染-->
+<!--    });-->
+
+<!--    // 重置-->
+<!--    function resetConfig() {-->
+<!--        selectedConfig = { model: null, color: { name: null, price: 0 }, interior: null, options: [] };-->
+<!--        document.querySelectorAll('.option-card, .color-option').forEach(el => el.classList.remove('selected'));-->
+<!--        document.getElementById('summaryList').innerHTML = '';-->
+<!--        updateSummary();-->
+<!--    }-->
+
+<!--    // 提交订单-->
+<!--    function submitOrder() {-->
+<!--        if (!selectedConfig.model) return alert('请先选择车型！');-->
+<!--        const loading = document.getElementById('loading');-->
+<!--        loading.style.display = 'block';-->
+<!--        setTimeout(() => {-->
+<!--            loading.style.display = 'none';-->
+<!--            const orderDetails = {-->
+<!--                seriesId: document.getElementById('seriesId') ? document.getElementById('seriesId').value : 1,-->
+<!--                model: selectedConfig.model.name,-->
+<!--                color: selectedConfig.color.name,-->
+<!--                interior: selectedConfig.interior?.name || '标准内饰',-->
+<!--                options: selectedConfig.options.map(opt => opt.name),-->
+<!--                total: document.getElementById('totalPrice').textContent-->
+<!--            };-->
+<!--            alert(`订单提交成功！\n${JSON.stringify(orderDetails, null, 2)}`);-->
+<!--        }, 1500);-->
+<!--    }-->
+<!--</script>-->
+<!--</body>-->
+<!--</html>-->
+
+
+
+<script th:inline="javascript">
     let selectedConfig = {
         model: null,
-        color: { name: '黑色', price: 0 },
+        color: { name: null, price: 0 },
         interior: null,
         options: []
     };
-
+    window.maxPrice = /*[[${maxPrice}]]*/ 0;
     let basePrice = 0;
 
     // 初始化
@@ -487,7 +378,7 @@
             });
         });
 
-        // 颜色选择
+        // 颜色选择 .color-option'
         document.querySelectorAll('.color-option').forEach(option => {
             option.addEventListener('click', function() {
                 document.querySelectorAll('.color-option').forEach(o => o.classList.remove('selected'));
@@ -548,70 +439,153 @@
         carImage.style.background = `linear-gradient(135deg, ${color}, ${color}88)`;
     }
 
+
     function updateSummary() {
         const summaryList = document.getElementById('summaryList');
-        const totalPrice = document.getElementById('totalPrice');
-        const progressFill = document.getElementById('progressFill');
+        const totalPrice  = document.getElementById('totalPrice');
+        const progressFill= document.getElementById('progressFill');
+        var lastHeight = 0;
 
-        summaryList.innerHTML = '';
-        let total = 0;
-        let completedSteps = 0;
-        const totalSteps = 4;
+        /* 1️⃣ 计算新条目列表 */
+        const list = [
+            selectedConfig.model ? { name: selectedConfig.model.name, price: selectedConfig.model.price } : null,
+            selectedConfig.color.name && { name: `颜色：${selectedConfig.color.name}`, price: selectedConfig.color.price },
+            selectedConfig.interior && { name: `内饰：${selectedConfig.interior.name}`, price: selectedConfig.interior.price },
+            ...selectedConfig.options.map(o => ({ name: o.name, price: o.price }))
+        ].filter(Boolean);
 
-        // 基础车型
-        if (selectedConfig.model) {
-            addSummaryItem(selectedConfig.model.name, selectedConfig.model.price);
-            total += selectedConfig.model.price;
-            completedSteps++;
+        /* 2️⃣ 条数不变 → 直接更新，不触发动画 */
+        if (summaryList.children.length === list.length) {
+            summaryList.innerHTML = '';
+            list.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'summary-item';
+                div.innerHTML = `<span>${item.name}</span><span>¥${item.price.toLocaleString()}</span>`;
+                summaryList.appendChild(div);
+            });
+        } else {
+            /* 3️⃣ 条数变化 → 带动画 */
+            summaryList.style.transition = 'max-height .45s ease';
+            summaryList.style.maxHeight = summaryList.scrollHeight + 'px';
+            setTimeout(() => {
+                summaryList.innerHTML = '';
+                list.forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'summary-item';
+                    div.innerHTML = `<span>${item.name}</span><span>¥${item.price.toLocaleString()}</span>`;
+                    summaryList.appendChild(div);
+                });
+                summaryList.style.maxHeight = summaryList.scrollHeight + 'px';
+                // lastHeight = summaryList.scrollHeight
+            }, 450);
         }
 
-        // 颜色
-        if (selectedConfig.color.price > 0) {
-            addSummaryItem(`颜色：${selectedConfig.color.name}`, selectedConfig.color.price);
-            total += selectedConfig.color.price;
-        }
-
-        // 内饰
-        if (selectedConfig.interior) {
-            addSummaryItem(`内饰：${selectedConfig.interior.name}`, selectedConfig.interior.price);
-            total += selectedConfig.interior.price;
-            completedSteps++;
-        }
-
-        // 选装配置
-        selectedConfig.options.forEach(option => {
-            addSummaryItem(option.name, option.price);
-            total += option.price;
-        });
-
-        // 更新进度
-        const progress = (completedSteps / totalSteps) * 100;
-        progressFill.style.width = `${progress}%`;
-
-        // 更新总价
+        /* 4️⃣ 更新进度 & 总价（始终执行） */
+        const total = list.reduce((s, it) => s + it.price, 0);
+        const completedSteps = [selectedConfig.model, selectedConfig.color.name, selectedConfig.interior, selectedConfig.options.length > 0]
+            .filter(Boolean).length;
+        progressFill.style.width = `${(completedSteps / 4) * 100}%`;
         totalPrice.textContent = `¥${total.toLocaleString()}`;
-
-        // 根据总价动态设置进度条长度
-        const maxPrice = 500000; // 设置一个合理的最高价格作为参考
-        const barLength = Math.min((total / maxPrice) * 100, 100);
-        progressFill.style.width = `${barLength}%`;
     }
+
+    function removeSummaryItem(item) {
+        item.classList.add('removing');           // 触发过渡
+        setTimeout(() => item.remove(), 450);     // 动画完成后删除
+    }
+    // function updateSummary() {
+    //     const summaryList = document.getElementById('summaryList');
+    //     const totalPrice = document.getElementById('totalPrice');
+    //     const progressFill = document.getElementById('progressFill');
+    //
+    //     // 1. 先把列表收起来
+    //     summaryList.classList.remove('show');
+    //     summaryList.style.maxHeight = '0';
+    //
+    //     // 2. 清空 + 重新填充内容
+    //
+    //
+    //
+    //     summaryList.innerHTML = '';
+    //     let total = 0;
+    //     let completedSteps = 0;
+    //     const totalSteps = 4;
+    //
+    //     // 基础车型
+    //     if (selectedConfig.model) {
+    //         addSummaryItem(selectedConfig.model.name, selectedConfig.model.price);
+    //         total += selectedConfig.model.price;
+    //         completedSteps++;
+    //     }
+    //
+    //     // 颜色
+    //     if (selectedConfig.color.name) {
+    //         addSummaryItem(`颜色：${selectedConfig.color.name}`, selectedConfig.color.price);
+    //         total += selectedConfig.color.price;
+    //     }
+    //
+    //     // 内饰
+    //     if (selectedConfig.interior) {
+    //         addSummaryItem(`内饰：${selectedConfig.interior.name}`, selectedConfig.interior.price);
+    //         total += selectedConfig.interior.price;
+    //         completedSteps++;
+    //     }
+    //
+    //     // 选装配置
+    //     selectedConfig.options.forEach(option => {
+    //         addSummaryItem(option.name, option.price);
+    //         total += option.price;
+    //     });
+    //
+    //     // 更新进度
+    //     const progress = (completedSteps / totalSteps) * 100;
+    //     progressFill.style.width = `${progress}%`;
+    //
+    //     // 更新总价
+    //     totalPrice.textContent = `¥${total.toLocaleString()}`;
+    //
+    //     // 根据总价动态设置进度条长度
+    //     const barLength = Math.min((total / maxPrice) * 100, 100);
+    //     progressFill.style.width = `${barLength}%`;
+    //
+    //
+    //     // 3. 填充完毕后重新展开
+    //     setTimeout(() => {
+    //         summaryList.classList.add('show');
+    //         // 计算实际高度，防止 600px 过大
+    //         summaryList.style.maxHeight = summaryList.scrollHeight + 'px';
+    //     }, 30);   // 30ms 足够让 DOM 更新
+    // }
+
 
     function addSummaryItem(name, price) {
         const summaryList = document.getElementById('summaryList');
         const item = document.createElement('div');
         item.className = 'summary-item';
-        item.innerHTML = `
-                <span>${name}</span>
-                <span>¥${price.toLocaleString()}</span>
-            `;
+        item.innerHTML = `<span>${name}</span><span>¥${price.toLocaleString()}</span>`;
+
+        /* 关键：先让浏览器计算高度，再清掉过渡锁 */
         summaryList.appendChild(item);
+        item.style.transition = 'none';           // 先禁用过渡
+        item.style.maxHeight  = item.scrollHeight + 'px';
+        item.style.marginBottom = '10px';
+        item.style.opacity = '1';
+        setTimeout(() => item.style.transition = 'all .45s ease', 0); // 再启用过渡
     }
+    // function addSummaryItem(name, price) {
+    //     const summaryList = document.getElementById('summaryList');
+    //     const item = document.createElement('div');
+    //     item.className = 'summary-item';
+    //     item.innerHTML = `<span>${name}</span><span>¥${price.toLocaleString()}</span>`;
+    //     // item.style.height = '0';                // 先收起来
+    //     summaryList.appendChild(item);
+    //     // setTimeout(() => item.style.height = 'auto', 31); // 再展开 ?0
+    //
+    // }
 
     function resetConfig() {
         selectedConfig = {
             model: null,
-            color: { name: '黑色', price: 0 },
+            color: { name: null, price: 0 },
             interior: null,
             options: []
         };
@@ -627,7 +601,7 @@
         document.querySelector('.color-option').classList.add('selected');
 
         document.getElementById('selectedModel').textContent = '请选择车型';
-        document.getElementById('selectedColor').textContent = '颜色：黑色';
+        // document.getElementById('selectedColor').textContent = '颜色：黑色';
 
         updateCarImage();
         updateSummary();
