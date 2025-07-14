@@ -9,9 +9,9 @@ import lombok.Setter;
 @Data
 public class CarColor {
     private Integer id;
-    private Integer seriesId;
-    private String colorName;
-    private Integer extraPrice;
-    private String colorHex;
-    private String colorImg;
+    private Integer series_id;
+    private String color_name;
+    private Integer extra_price;
+    private String color_hex;
+    private String color_img;
 }

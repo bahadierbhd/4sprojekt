@@ -9,10 +9,10 @@ import lombok.Setter;
 @Data
 public class CarModel {
     private Integer id;
-    private Integer seriesId;
-    private String modelName;
-    private Integer basePrice;
-    private String modelImg;
+    private Integer series_id;
+    private String model_name;
+    private Integer base_price;
+    private String model_img;
 
 
 }
