@@ -279,10 +279,10 @@
 </head>
 <body>
 <div class="container">
-    <div class="header">
-        <h1>智能汽车选配系统</h1>
-        <p>打造您独一无二的专属座驾</p>
-    </div>
+<!--    <div class="header">-->
+<!--        <h1>智能汽车选配系统</h1>-->
+<!--        <p>打造您独一无二的专属座驾</p>-->
+<!--    </div>-->
 
     <div class="main-content">
         <div class="config-panel">
@@ -292,12 +292,12 @@
 
                 <div class="option-grid">
                     <div th:each="m : ${models}" class="option-card"
-                         th:data-name="${m.modelName}"
-                         th:data-price="${m.basePrice}"
+                         th:data-name="${m.model_name}"
+                         th:data-price="${m.base_price}"
                          data-type="model">
-                        <img th:src="${m.modelImg}" width="100%" height="120" style="object-fit:cover;border-radius:6px"/>
-                        <div class="option-name" th:text="${m.modelName}"></div>
-                        <div class="option-price" th:text="'¥' + ${#numbers.formatDecimal(m.basePrice,1,0)}"></div>
+<!--                        <img th:src="${m.modelImg}" width="100%" height="120" style="object-fit:cover;border-radius:6px"/>-->
+                        <div class="option-name" th:text="${m.model_name}"></div>
+                        <div class="option-price" th:text="'¥' + ${#numbers.formatDecimal(m.base_price,1,0)}"></div>
                     </div>
                 </div>
 
@@ -327,11 +327,11 @@
                 <div class="color-options">
                     <div th:each="c : ${colors}"
                          class="color-option"
-                         th:style="'background:'+ ${c.colorHex}"
-                         th:title="${c.colorName}"
-                         th:data-color="${c.colorName}"
-                         th:data-price="${c.extraPrice}">
-                        <img th:src="${c.colorImg}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+                         th:style="'background:'+ ${c.color_hex}"
+                         th:title="${c.color_name}"
+                         th:data-color="${c.color_name}"
+                         th:data-price="${c.extra_price}">
+<!--                        <img th:src="${c.colorImg}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">-->
                     </div>
                 </div>
 
@@ -350,12 +350,12 @@
                 <!-- 内饰 -->
                 <div class="option-grid">
                     <div th:each="i : ${interiors}" class="option-card"
-                         th:data-name="${i.interiorName}"
-                         th:data-price="${i.extraPrice}"
+                         th:data-name="${i.interior_name}"
+                         th:data-price="${i.extra_price}"
                          data-type="interior">
-                        <img th:src="${i.interiorImg}" width="100%" height="120" style="object-fit:cover;border-radius:6px"/>
-                        <div class="option-name" th:text="${i.interiorName}"></div>
-                        <div class="option-price" th:text="'¥' + ${#numbers.formatDecimal(i.extraPrice,1,0)}"></div>
+<!--                        <img th:src="${i.interiorImg}" width="100%" height="120" style="object-fit:cover;border-radius:6px"/>-->
+                        <div class="option-name" th:text="${i.interior_name}"></div>
+                        <div class="option-price" th:text="'¥' + ${#numbers.formatDecimal(i.extra_price,1,0)}"></div>
                     </div>
                 </div>
 
@@ -384,12 +384,12 @@
                 <!-- 选装配置 -->
                 <div class="option-grid">
                     <div th:each="o : ${options}" class="option-card"
-                         th:data-name="${o.optionName}"
-                         th:data-price="${o.extraPrice}"
+                         th:data-name="${o.option_name}"
+                         th:data-price="${o.extra_price}"
                          data-type="option">
-                        <img th:src="${o.optionImg}" width="100%" height="120" style="object-fit:cover;border-radius:6px"/>
-                        <div class="option-name" th:text="${o.optionName}"></div>
-                        <div class="option-price" th:text="'¥' + ${#numbers.formatDecimal(o.extraPrice,1,0)}"></div>
+<!--                        <img th:src="${o.optionImg}" width="100%" height="120" style="object-fit:cover;border-radius:6px"/>-->
+                        <div class="option-name" th:text="${o.option_name}"></div>
+                        <div class="option-price" th:text="'¥' + ${#numbers.formatDecimal(o.extra_price,1,0)}"></div>
                         <div class="option-description" th:text="${o.description}"></div>
                     </div>
                 </div>

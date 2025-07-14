@@ -8,10 +8,12 @@
 <body>
 <h2>请选择车系</h2>
 <div class="series-list">
+  <!-- 循环输出每一条车系 -->
   <div th:each="s : ${seriesList}" style="display:inline-block;margin:20px;text-align:center;">
     <a th:href="@{/car-config/{id}(id=${s.id})}">
-      <img th:src="${s.seriesImg}" width="200" height="120" style="border-radius:8px"/>
-      <p th:text="${s.seriesName}"></p>
+      <!-- 关键：用 s.seriesImg，而不是写死 a6.png -->
+      <img th:src="${s.series_img}" width="200" height="120" style="border-radius:8px"/>
+      <p th:text="${s.series_name}"></p>
     </a>
   </div>
 </div>
