@@ -1,0 +1,77 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gk.carshopsys.dao.EmpDao">
+    <!--    工号查询员工-->
+    <select id="findEmpByEmpno" resultType="com.gk.carshopsys.pojo.Emp" parameterType="String">
+        SELECT id,empno,ename,sex,job,dname,hiredate,telphone,sal,state,password
+        FROM emp
+        WHERE empno=#{empno}
+    </select>
+    
+
+<!--    查询员工-->
+    <select id="findEmp" resultType="com.gk.carshopsys.pojo.Emp">
+        SELECT id,empno,ename,sex,job,dname,hiredate,telphone,sal,state,password
+        FROM emp
+        <where>
+            <if test="empno!=null and empno!=''">
+                and empno=#{empno}
+            </if>
+            <if test="ename!=null and ename!=''">
+                and ename like CONCAT('%',#{ename},'%')
+            </if>
+            <if test="job!=null and job!=''">
+                and job like CONCAT('%',#{job},'%')
+            </if>
+            <if test="dname!=null and dname!=''">
+                and dname=#{dname}
+            </if>
+            <if test="hiredate!=null">
+                and hiredate=#{hiredate}
+            </if>
+        </where>
+    </select>
+
+<!--    批量新增员工-->
+    <insert id="addEmpByList" parameterType="com.gk.carshopsys.pojo.Emp">
+        INSERT INTO emp(empno,ename,sex,job,dname,hiredate,telphone,sal,state)
+        VALUES
+        <foreach collection="list" separator="," item="emp">
+            (#{emp.empno},#{emp.ename},#{emp.sex},#{emp.job},#{emp.dname},#{emp.hiredate},#{emp.telphone},#{emp.sal},#{emp.state})
+        </foreach>
+    </insert>
+
+
+    <!--    新增员工-->
+    <insert id="addEmp" parameterType="com.gk.carshopsys.pojo.Emp">
+        INSERT INTO emp(empno,ename,sex,job,dname,hiredate,telphone,sal,state)
+        value (#{empno},#{ename},#{sex},#{job},#{dname},#{hiredate},#{telphone},#{sal},#{state})
+    </insert>
+
+<!--    修改员工信息-->
+    <update id="updateEmp" parameterType="com.gk.carshopsys.pojo.Emp">
+        UPDATE emp
+        SET empno=#{empno},ename=#{ename},sex=#{sex},job=#{job},dname=#{dname},hiredate=#{hiredate},telphone=#{telphone},sal=#{sal},state=#{state},password=#{password}
+        WHERE id=#{id}
+    </update>
+    
+    <update id="updatePasswordById" parameterType="com.gk.carshopsys.pojo.Emp">
+        UPDATE emp
+        SET password=#{password}
+        WHERE id=#{id}
+    </update>
+<!--    批量删除员工-->
+    <delete id="delEmp" parameterType="List">
+        DELETE FROM emp
+        WHERE id in
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+<!--    查询员工总数-->
+    <select id="findempcount" resultType="Long">
+        SELECT count(*) from emp
+    </select>
+
+
+</mapper>

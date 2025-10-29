@@ -1,0 +1,153 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gk.carshopsys.dao.CarOrderDao">
+
+    <resultMap id="CarOrderResultMap" type="com.gk.carshopsys.pojo.CarOrder">
+        <id property="id" column="id"/>
+        <result property="ordernum" column="ordernum"/>
+        <result property="carid" column="carid"/>
+        <result property="empid" column="empid"/>
+        <result property="cust_id" column="cust_id"/>
+        <result property="quantity" column="quantity"/>
+        <result property="create_time" column="create_time"/>
+        <result property="update_time" column="update_time"/>
+        <result property="state" column="state"/>
+        <result property="remarks" column="remarks"/>
+        <association property="car" javaType="com.gk.carshopsys.pojo.Car">
+            <id property="id" column="id"/>
+            <result property="brand" column="brand"/>
+            <result property="carname" column="carname"/>
+            <result property="price" column="price"/>
+            <result property="color" column="color"/>
+            <result property="type" column="type"/>
+            <result property="quantity" column="quantity"/>
+            <result property="configuration" column="configuration"/>
+        </association>
+        <association property="emp" javaType="com.gk.carshopsys.pojo.Emp">
+            <id property="id" column="id"/>
+            <result property="empno" column="empno"/>
+            <result property="ename" column="ename"/>
+            <result property="sex" column="sex"/>
+            <result property="job" column="job"/>
+            <result property="hiredate" column="hiredate"/>
+            <result property="dname" column="dname"/>
+            <result property="telphone" column="telphone"/>
+            <result property="sal" column="sal"/>
+            <result property="state" column="state"/>
+        </association>
+        <association property="cust" javaType="com.gk.carshopsys.pojo.Cust">
+            <id property="id" column="id"/>
+            <result property="cust_name" column="cust_name"/>
+            <result property="sex" column="sex"/>
+            <result property="job" column="job"/>
+            <result property="telphone" column="telphone"/>
+            <result property="address" column="address"/>
+        </association>
+    </resultMap>
+
+    <select id="findCarOrder" resultMap="CarOrderResultMap" parameterType="HashMap">
+        SELECT
+        co.id,co.ordernum,co.carid,co.empid,co.custid,co.create_time,co.update_time,co.state,co.remarks,co.quantity,
+        cs.id,cs.brand,cs.carname,cs.price,cs.color,cs.type,cs.quantity,cs.configuration,
+        e.id,e.empno,e.ename,e.sex,e.job,e.dname,e.hiredate,e.telphone,e.sal,e.state,
+        c.id,c.cust_name,c.sex,c.job,c.telphone,c.address
+
+        FROM carorder co,carstock cs,emp e,custmer c
+        <where>
+            co.carid=cs.id AND co.empid=e.id AND co.custid=c.id
+            <if test="car!=null and car!=''">
+                and cs.carname like CONCAT('%',#{car},'%')
+                or cs.configuration like CONCAT('%',#{car},'%')
+                or cs.brand like CONCAT('%',#{car},'%')
+                or cs.color like CONCAT('%',#{car},'%')
+                or cs.type like CONCAT('%',#{car},'%')
+
+            </if>
+            <if test="emp!=null and emp!=''">
+                and e.ename like CONCAT('%',#{emp},'%')
+            </if>
+            <if test="cust!=null and cust!=''">
+                and c.cust_name like CONCAT('%',#{cust},'%')
+            </if>
+            <if test="ordernum!=null and ordernum!=''">
+                and co.ordernum like CONCAT('%',#{ordernum},'%')
+            </if>
+
+            <if test="state!=null and state!=''">
+                and co.state=#{state}
+            </if>
+
+            <if test="start_time!=null and start_time!=''">
+                and co.update_time &gt;= #{start_time}
+            </if>
+            <if test="end_time!=null and end_time!=''">
+                and co.update_time &lt;= #{end_time}
+            </if>
+        </where>
+
+
+
+    </select>
+
+    <insert id="addCarOrder" parameterType="com.gk.carshopsys.pojo.CarOrder">
+        INSERT INTO carorder(id,ordernum,carid,empid,custid,create_time,update_time,state,remarks,quantity)
+       VALUES(#{id},#{ordernum},#{carid},#{empid},#{custid},#{create_time},#{update_time},#{state},#{remarks},#{quantity})
+    </insert>
+
+    <!--    批量新增型号-->
+    <insert id="addCarOrderByList" parameterType="com.gk.carshopsys.pojo.CarOrderImport">
+        INSERT INTO carorder(id,ordernum,carid,empid,custid,create_time,update_time,state,remarks,quantity)
+        VALUES
+        <foreach collection="list" separator="," item="carorder">
+            (#{carorder.id},#{carorder.ordernum},#{carorder.carid},#{carorder.empid},#{carorder.custid},#{carorder.create_time},#{carorder.update_time},#{carorder.state},#{carorder.remarks},#{carorder.quantity})
+        </foreach>
+    </insert>
+
+
+
+    <update id="updateCarOrderById" parameterType="com.gk.carshopsys.pojo.CarOrder">
+        UPDATE carorder
+        SET state=#{state},remarks=#{remarks},update_time=#{update_time}
+        WHERE id=#{id}
+    </update>
+
+    <!--    批量删除汽车订单-->
+    <delete id="delCarOrder" parameterType="List">
+        DELETE FROM carorder
+        WHERE id in
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+    <select id="findCarOrderByOrdernum" resultType="com.gk.carshopsys.pojo.CarOrder" parameterType="String">
+        select id,state from carorder
+        where ordernum=#{ordernum}
+    </select>
+
+<!--    本月已完成订单数-->
+    <select id="findOrderMouthCount" resultType="Long">
+       select count(*) from carorder
+       where state='已支付'
+       and update_time BETWEEN date_add(curdate(),interval -day(curdate())+1 day) AND CURDATE()
+    </select>
+
+    <!--    本月已完成订单收入-->
+    <select id="findOrderMouthCountIncome" resultType="Long">
+		select SUM(cs.price*co.quantity)
+		from carorder co,carstock cs
+		where co.carid=cs.id
+		and co.state='已支付'
+		and update_time BETWEEN date_add(curdate(),interval -day(curdate())+1 day) AND CURDATE()
+    </select>
+    
+    <select id="findCarSales" resultType="java.util.LinkedHashMap">
+        select cs.carname,SUM(co.quantity) as sale
+        from  carstock cs ,carorder co
+        where cs.id=co.carid
+				AND co.state = '已支付'
+				GROUP BY carname
+				ORDER BY sale DESC
+				limit 5
+
+    </select>
+</mapper>

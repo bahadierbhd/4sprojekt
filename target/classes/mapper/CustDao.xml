@@ -1,0 +1,71 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gk.carshopsys.dao.CustDao">
+<!--    查询客户-->
+    <select id="findCust" resultType="com.gk.carshopsys.pojo.Cust">
+        SELECT id,cust_name,sex,job,telphone,address
+        FROM custmer
+        <where>
+            <if test="cust_name!=null and cust_name!=''">
+                and cust_name like CONCAT('%',#{cust_name},'%')
+            </if>
+            <if test="id!=null and id!=''">
+                and id=#{id}
+            </if>
+            <if test="job!=null and job!=''">
+                and job like CONCAT('%',#{job},'%')
+            </if>
+            <if test="address!=null and address!=''">
+                and address like CONCAT('%',#{address},'%')
+            </if>
+        </where>
+    </select>
+
+<!--    新增客户-->
+    <insert id="addCust" parameterType="com.gk.carshopsys.pojo.Cust">
+        INSERT INTO custmer(cust_name,sex,job,telphone,address)
+        value (#{cust_name},#{sex},#{job},#{telphone},#{address})
+    </insert>
+
+    <!--    批量新增客户-->
+    <insert id="addCustByList" parameterType="com.gk.carshopsys.pojo.Cust">
+        INSERT INTO custmer(cust_name,sex,job,telphone,address)
+        VALUES
+        <foreach collection="list" separator="," item="cust">
+            (#{cust.cust_name},#{cust.sex},#{cust.job},#{cust.telphone},#{cust.address})
+        </foreach>
+    </insert>
+
+
+
+<!--    修改客户信息-->
+    <update id="updateCust" parameterType="com.gk.carshopsys.pojo.Cust">
+        UPDATE custmer
+        SET cust_name=#{cust_name},sex=#{sex},job=#{job},telphone=#{telphone},address=#{address}
+        WHERE id=#{id}
+    </update>
+
+<!--    批量删除客户-->
+    <delete id="delCust" parameterType="List">
+        DELETE FROM custmer
+        WHERE id in
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+    <select id="findCustId" parameterType="Long" resultType="com.gk.carshopsys.pojo.Cust">
+        SELECT id FROM custmer
+        WHERE  id=#{id}
+    </select>
+
+    <!--    查询客户总数-->
+    <select id="findcustcount" resultType="Long">
+        SELECT count(*) from custmer
+    </select>
+
+    <!--    查询地区分布-->
+    <select id="findAddressNum" resultType="java.util.LinkedHashMap">
+        SELECT address 'address',COUNT(address) 'addressnum'
+        FROM custmer GROUP BY address ORDER BY addressnum DESC
+    </select>
+</mapper>

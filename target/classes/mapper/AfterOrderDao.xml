@@ -1,0 +1,131 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gk.carshopsys.dao.AfterOrderDao">
+
+    <resultMap id="AfterOrderResultMap" type="com.gk.carshopsys.pojo.AfterOrder">
+        <id property="id" column="id"/>
+        <result property="afterordernum" column="afterordernum"/>
+        <result property="carid" column="carid"/>
+        <result property="empid" column="empid"/>
+        <result property="carno" column="carno"/>
+        <result property="service" column="service"/>
+        <result property="price" column="price"/>
+        <result property="create_time" column="create_time"/>
+        <result property="update_time" column="update_time"/>
+        <result property="state" column="state"/>
+        <result property="afterremarks" column="afterremarks"/>
+        <association property="carorder" javaType="com.gk.carshopsys.pojo.CarOrder">
+            <id property="id" column="id"/>
+            <result property="ordernum" column="ordernum"/>
+            <result property="carid" column="carid"/>
+            <result property="empid" column="empid"/>
+            <result property="cust_id" column="cust_id"/>
+            <result property="quantity" column="quantity"/>
+            <result property="create_time" column="create_time"/>
+            <result property="update_time" column="update_time"/>
+            <result property="state" column="state"/>
+            <result property="remarks" column="remarks"/>
+        </association>
+        <association property="emp" javaType="com.gk.carshopsys.pojo.Emp">
+            <id property="id" column="id"/>
+            <result property="empno" column="empno"/>
+            <result property="ename" column="ename"/>
+            <result property="sex" column="sex"/>
+            <result property="job" column="job"/>
+            <result property="hiredate" column="hiredate"/>
+            <result property="dname" column="dname"/>
+            <result property="telphone" column="telphone"/>
+            <result property="sal" column="sal"/>
+            <result property="state" column="state"/>
+        </association>
+
+    </resultMap>
+
+    <select id="findAfterOrder" resultMap="AfterOrderResultMap" parameterType="HashMap">
+        SELECT
+            ao.id,ao.afterordernum,ao.carno,ao.carid,ao.service,ao.price,ao.empid,ao.state,ao.create_time,ao.update_time,ao.afterremarks,
+            co.id,co.ordernum,co.carid,co.empid,co.custid,co.create_time,co.update_time,co.state,co.remarks,co.quantity,
+            e.id,e.empno,e.ename,e.sex,e.job,e.dname,e.hiredate,e.telphone,e.sal,e.state
+        FROM carorder co,afterorder ao,emp e
+        <where>
+            ao.carid=co.id AND ao.empid=e.id
+            <if test="carno!=null and carno!=''">
+                and ao.carno like CONCAT('%',#{carno},'%')
+            </if>
+            <if test="emp!=null and emp!=''">
+                and e.ename like CONCAT('%',#{emp},'%')
+            </if>
+            <if test="service!=null and service!=''">
+                and ao.service like CONCAT('%',#{service},'%')
+            </if>
+            <if test="afterordernum!=null and afterordernum!=''">
+                and ao.afterordernum like CONCAT('%',#{afterordernum},'%')
+            </if>
+            <if test="ordernum!=null and ordernum!=''">
+                and co.ordernum like CONCAT('%',#{ordernum},'%')
+            </if>
+
+            <if test="state!=null and state!=''">
+                and co.state=#{state}
+            </if>
+
+            <if test="start_time!=null and start_time!=''">
+                and co.update_time &gt;= #{start_time}
+            </if>
+            <if test="end_time!=null and end_time!=''">
+                and co.update_time &lt;= #{end_time}
+            </if>
+
+        </where>
+
+
+
+    </select>
+
+    <insert id="addAfterOrder" parameterType="com.gk.carshopsys.pojo.AfterOrder">
+        INSERT INTO afterorder(id,carid,afterordernum,carno,service,price,empid,state,create_time,update_time,afterremarks)
+       VALUES(#{id},#{carid},#{afterordernum},#{carno},#{service},#{price},#{empid},#{state},#{create_time},#{update_time},#{afterremarks})
+    </insert>
+
+    <!--    批量新增型号-->
+    <insert id="addAfterOrderByList" parameterType="com.gk.carshopsys.pojo.AfterOrderImport">
+        INSERT INTO afterorder(id,carid,afterordernum,carno,service,price,empid,state,create_time,update_time,afterremarks)
+        VALUES
+        <foreach collection="list" separator="," item="afterorder">
+            (#{afterorder.id},#{afterorder.carid},#{afterorder.afterordernum},#{afterorder.carno},#{afterorder.service},#{afterorder.price},#{afterorder.empid},#{afterorder.state},#{afterorder.create_time},#{afterorder.update_time},#{afterorder.afterremarks})
+        </foreach>
+    </insert>
+
+    <delete id="delAfterOrder" parameterType="List">
+        DELETE FROM afterorder
+        WHERE id in
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+    <update id="updateAfterOrderById" parameterType="com.gk.carshopsys.pojo.AfterOrder">
+        UPDATE afterorder
+        SET state=#{state},afterremarks=#{afterremarks},update_time=#{update_time}
+        WHERE id=#{id}
+    </update>
+
+
+    <!--    本月已完成订单数-->
+    <select id="findOrderMouthCount" resultType="Long">
+       select count(*) from afterorder
+       where state='已支付'
+       and update_time BETWEEN date_add(curdate(),interval -day(curdate())+1 day) AND CURDATE()
+    </select>
+
+    <!--    本月已完成订单收入-->
+    <select id="findOrderMouthCountIncome" resultType="Long">
+		select SUM(price)
+		from afterorder
+		where state='已支付'
+		and update_time BETWEEN date_add(curdate(),interval -day(curdate())+1 day) AND CURDATE()
+    </select>
+
+
+
+
+</mapper>

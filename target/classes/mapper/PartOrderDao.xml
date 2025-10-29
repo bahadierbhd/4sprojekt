@@ -1,0 +1,133 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gk.carshopsys.dao.PartOrderDao">
+
+    <resultMap id="PartOrderResultMap" type="com.gk.carshopsys.pojo.PartOrder">
+        <id property="id" column="id"/>
+        <result property="ordernum" column="ordernum"/>
+        <result property="partid" column="partid"/>
+        <result property="empid" column="empid"/>
+        <result property="cust_id" column="cust_id"/>
+        <result property="quantity" column="quantity"/>
+        <result property="create_time" column="create_time"/>
+        <result property="update_time" column="update_time"/>
+        <result property="state" column="state"/>
+        <result property="remarks" column="remarks"/>
+        <association property="part" javaType="com.gk.carshopsys.pojo.Part">
+            <id property="id" column="id"/>
+            <result property="pname" column="pname"/>
+            <result property="unit" column="unit"/>
+            <result property="price" column="price"/>
+            <result property="factory" column="factory"/>
+            <result property="source" column="source"/>
+            <result property="quantity" column="quantity"/>
+        </association>
+        <association property="emp" javaType="com.gk.carshopsys.pojo.Emp">
+            <id property="id" column="id"/>
+            <result property="empno" column="empno"/>
+            <result property="ename" column="ename"/>
+            <result property="sex" column="sex"/>
+            <result property="job" column="job"/>
+            <result property="hiredate" column="hiredate"/>
+            <result property="dname" column="dname"/>
+            <result property="telphone" column="telphone"/>
+            <result property="sal" column="sal"/>
+            <result property="state" column="state"/>
+        </association>
+        <association property="cust" javaType="com.gk.carshopsys.pojo.Cust">
+            <id property="id" column="id"/>
+            <result property="cust_name" column="cust_name"/>
+            <result property="sex" column="sex"/>
+            <result property="job" column="job"/>
+            <result property="telphone" column="telphone"/>
+            <result property="address" column="address"/>
+        </association>
+    </resultMap>
+
+    <select id="findPartOrder" resultMap="PartOrderResultMap" parameterType="HashMap">
+        SELECT
+        po.id,po.ordernum,po.partid,po.empid,po.custid,po.create_time,po.update_time,po.state,po.remarks,po.quantity,
+        ps.id,ps.pname,ps.quantity,ps.unit,ps.price,ps.factory,ps.source,
+        e.id,e.empno,e.ename,e.sex,e.job,e.dname,e.hiredate,e.telphone,e.sal,e.state,
+        c.id,c.cust_name,c.sex,c.job,c.telphone,c.address
+
+        FROM partorder po,partstock ps,emp e,custmer c
+        <where>
+            po.partid=ps.id AND po.empid=e.id AND po.custid=c.id
+            <if test="part!=null and part!=''">
+                and ps.pname like CONCAT('%',#{part},'%')
+                or ps.factory like CONCAT('%',#{part},'%')
+                or ps.source like CONCAT('%',#{part},'%')
+
+
+            </if>
+            <if test="emp!=null and emp!=''">
+                and e.ename like CONCAT('%',#{emp},'%')
+            </if>
+            <if test="cust!=null and cust!=''">
+                and c.cust_name like CONCAT('%',#{cust},'%')
+            </if>
+            <if test="ordernum!=null and ordernum!=''">
+                and po.ordernum like CONCAT('%',#{ordernum},'%')
+            </if>
+
+            <if test="state!=null and state!=''">
+                and po.state=#{state}
+            </if>
+
+            <if test="start_time!=null and start_time!=''">
+                and po.update_time &gt;= #{start_time}
+            </if>
+            <if test="end_time!=null and end_time!=''">
+                and po.update_time &lt;= #{end_time}
+            </if>
+        </where>
+
+
+
+    </select>
+
+    <insert id="addPartOrder" parameterType="com.gk.carshopsys.pojo.PartOrder">
+        INSERT INTO partorder(id,ordernum,partid,empid,custid,create_time,update_time,state,remarks,quantity)
+       VALUES(#{id},#{ordernum},#{partid},#{empid},#{custid},#{create_time},#{update_time},#{state},#{remarks},#{quantity})
+    </insert>
+
+    <!--    批量新增型号-->
+    <insert id="addPartOrderByList" parameterType="com.gk.carshopsys.pojo.PartOrderImport">
+        INSERT INTO partorder(id,ordernum,partid,empid,custid,create_time,update_time,state,remarks,quantity)
+        VALUES
+        <foreach collection="list" separator="," item="partorder">
+            (#{partorder.id},#{partorder.ordernum},#{partorder.partid},#{partorder.empid},#{partorder.custid},#{partorder.create_time},#{partorder.update_time},#{partorder.state},#{partorder.remarks},#{partorder.quantity})
+        </foreach>
+    </insert>
+
+    <update id="updatePartOrderById" parameterType="com.gk.carshopsys.pojo.PartOrder">
+        UPDATE partorder
+        SET state=#{state},remarks=#{remarks},update_time=#{update_time}
+        WHERE id=#{id}
+    </update>
+
+    <!--    批量删除汽车订单-->
+    <delete id="delPartOrder" parameterType="List">
+        DELETE FROM partorder
+        WHERE id in
+        <foreach collection="list" item="item" open="(" separator="," close=")">
+            #{item}
+        </foreach>
+    </delete>
+
+    <!--    本月已完成订单数-->
+    <select id="findOrderMouthCount" resultType="Long">
+       select count(*) from partorder
+       where state='已支付'
+       and update_time BETWEEN date_add(curdate(),interval -day(curdate())+1 day) AND CURDATE()
+    </select>
+
+    <!--    本月已完成订单收入-->
+    <select id="findOrderMouthCountIncome" resultType="Long">
+		select SUM(ps.price*po.quantity)
+		from partorder po,partstock ps
+		where po.partid=ps.id
+		and po.state='已支付'
+		and update_time BETWEEN date_add(curdate(),interval -day(curdate())+1 day) AND CURDATE()
+    </select>
+</mapper>
